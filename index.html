@@ -114,7 +114,8 @@ details pre {
 .dev {
   cursor: pointer;
 }
-#term {
+#term,
+.termw {
   height: 46%;
   display: flex;
   flex-direction: column;
@@ -122,7 +123,8 @@ details pre {
   color: #d6f5d6;
   border-top: 2px solid var(--ac);
 }
-#term[hidden] {
+#term[hidden],
+.termw[hidden] {
   display: none;
 }
 .th {
@@ -139,7 +141,8 @@ details pre {
   color: #e6ebf0;
   border-color: #3a4552;
 }
-#out {
+#out,
+.tout {
   flex: 1;
   margin: 0;
   padding: 8px 10px;
@@ -162,7 +165,8 @@ details pre {
     Consolas,
     monospace;
 }
-#in {
+#in,
+.tin {
   flex: 1;
   background: transparent;
   border: 0;
@@ -513,10 +517,10 @@ details pre {
 }
 #lab{position:fixed;left:10px;bottom:90px;width:min(360px,94vw);max-height:52vh;z-index:14}#lab[hidden]{display:none}
 #sim .det{display:none;font:11px ui-monospace,Menlo,Consolas,monospace;color:var(--mu)}#sim li.cur .det{display:block}
-#term{position:fixed;right:64px;left:auto;top:96px;width:min(620px,calc(100vw - 80px));height:300px;min-width:260px;min-height:120px;max-width:98vw;max-height:90vh;z-index:16;border:2px solid var(--ac);border-radius:10px;box-shadow:0 8px 28px #0007;resize:both;overflow:hidden}
-#term .th{cursor:move;touch-action:none;user-select:none}
-#term.min{height:auto!important;min-height:0;resize:none}
-#term.min #out,#term.min .ir{display:none}
+#term,.termw{position:fixed;right:64px;left:auto;top:96px;width:min(620px,calc(100vw - 80px));height:300px;min-width:260px;min-height:120px;max-width:98vw;max-height:90vh;z-index:16;border:2px solid var(--ac);border-radius:10px;box-shadow:0 8px 28px #0007;resize:both;overflow:hidden}
+#term .th,.termw .th{cursor:move;touch-action:none;user-select:none}
+#term.min,.termw.min{height:auto!important;min-height:0;resize:none}
+#term.min #out,#term.min .ir,.termw.min .tout,.termw.min .ir{display:none}
 #lab .row:first-child,#sim .row:first-child{cursor:move;touch-action:none;user-select:none}
 #lab.min>*:not(:first-child),#sim.min>*:not(:first-child){display:none}
 .nt-r{opacity:0;transition:opacity .15s}.nt:hover .nt-r{opacity:.55}
@@ -542,8 +546,8 @@ show ip interface brief</pre>PC: <code>ip 192.168.1.10 255.255.255.0 192.168.1.1
 <div id="pj" hidden><div class="pjc"><div class="row"><b style="flex:1">Projetos</b><button id="pjx">✖</button></div><div class="row"><input id="pjn" placeholder="Nome do projeto"><button id="pjs">Salvar</button></div><div id="pjl"></div><div class="row"><button id="pje">Exportar arquivo</button><button id="pji">Importar arquivo</button><input id="pjf" type="file" accept=".json,application/json" hidden></div><textarea id="pjt" rows="3" placeholder="Texto do projeto (JSON) para copiar ou colar"></textarea><div class="row"><button id="pjc">Carregar do texto</button></div><div id="pjm"></div></div></div>
 <div id="dw" hidden><div class="pjc" id="dwc"></div></div>
 <div id="cw" hidden><div class="pjc" id="cwc"></div></div>
-<section id="term" hidden><div class="th"><span id="tt"></span><button id="pwb" title="Ligar/Desligar o equipamento">Desligar</button><button id="tmin" title="Minimizar">–</button><button id="hwb" hidden>Módulos</button><button id="tx">✕</button></div><pre id="out"></pre><div class="ir"><span id="pr"></span><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false"></div></section>
-<footer id="pal"><div class="g"><div class="gl">Dispositivos de rede</div><div class="gb"><button data-add="r" data-ic="r"><small>Roteador</small></button><button data-add="s" data-ic="s"><small>Switch</small></button><button data-add="l" data-ic="l"><small>Switch L3</small></button><button data-add="h" data-ic="h"><small>Switch HP</small></button><button data-add="a" data-ic="a"><small>Access Point</small></button><button data-add="f" data-ic="f"><small>Firewall</small></button><button data-add="u" data-ic="u"><small>Hub</small></button><button data-add="m" data-ic="m"><small>MikroTik</small></button><button data-add="w" data-ic="w"><small>WLC</small></button><button data-add="o" data-ic="o"><small>SOHO</small></button><button data-add="z" data-ic="z"><small>ISP</small></button><button data-add="y" data-ic="y"><small>Frame Relay</small></button><button data-add="g" data-ic="g"><small>Câmera IP</small></button><button data-add="q" data-ic="q"><small>Smartphone</small></button></div></div><div class="g"><div class="gl">Dispositivos finais</div><div class="gb"><button data-add="p" data-ic="p"><small>PC</small></button><button data-add="v" data-ic="v"><small>Servidor</small></button><button data-add="n" data-ic="n"><small>Notebook</small></button><button data-add="t" data-ic="t"><small>Telefone IP</small></button><button data-add="i" data-ic="i"><small>Impressora</small></button></div></div><div class="g"><div class="gl">Conexões</div><div class="gb"><button data-tool="cab:straight" data-ic="c"><small>Cabo direto</small></button><button data-tool="cab:cross" data-ic="cx"><small>Cabo cruzado</small></button><button data-tool="cab:fiber" data-ic="cf"><small>Fibra</small></button><button data-tool="cab:serial" data-ic="cs"><small>Serial DCE</small></button><button data-tool="cab:console" data-ic="cc"><small>Console</small></button></div></div></footer>
+<section id="term" hidden><div class="th"><span id="tt"></span><button id="pfw" hidden title="Abrir a interface web do pfSense em uma nova guia">Interface web</button><button id="pwb" title="Ligar/Desligar o equipamento">Desligar</button><button id="tmin" title="Minimizar">–</button><button id="hwb" hidden>Módulos</button><button id="tx">✕</button></div><pre id="out"></pre><div class="ir"><span id="pr"></span><input id="in" autocomplete="off" autocapitalize="off" spellcheck="false"></div></section>
+<footer id="pal"><div class="g"><div class="gl">Dispositivos de rede</div><div class="gb"><button data-add="r" data-ic="r"><small>Roteador</small></button><button data-add="s" data-ic="s"><small>Switch</small></button><button data-add="l" data-ic="l"><small>Switch L3</small></button><button data-add="h" data-ic="h"><small>Switch HP</small></button><button data-add="a" data-ic="a"><small>Access Point</small></button><button data-add="f" data-ic="f"><small>Firewall</small></button><button data-add="u" data-ic="u"><small>Hub</small></button><button data-add="m" data-ic="m"><small>MikroTik</small></button><button data-add="w" data-ic="w"><small>WLC</small></button><button data-add="o" data-ic="o"><small>SOHO</small></button><button data-add="z" data-ic="z"><small>ISP</small></button><button data-add="y" data-ic="y"><small>Frame Relay</small></button><button data-add="k" data-ic="k"><small>pfSense</small></button><button data-add="g" data-ic="g"><small>Câmera IP</small></button><button data-add="q" data-ic="q"><small>Smartphone</small></button></div></div><div class="g"><div class="gl">Dispositivos finais</div><div class="gb"><button data-add="p" data-ic="p"><small>PC</small></button><button data-add="v" data-ic="v"><small>Servidor</small></button><button data-add="n" data-ic="n"><small>Notebook</small></button><button data-add="t" data-ic="t"><small>Telefone IP</small></button><button data-add="i" data-ic="i"><small>Impressora</small></button></div></div><div class="g"><div class="gl">Conexões</div><div class="gb"><button data-tool="cab:straight" data-ic="c"><small>Cabo direto</small></button><button data-tool="cab:cross" data-ic="cx"><small>Cabo cruzado</small></button><button data-tool="cab:fiber" data-ic="cf"><small>Fibra</small></button><button data-tool="cab:serial" data-ic="cs"><small>Serial DCE</small></button><button data-tool="cab:console" data-ic="cc"><small>Console</small></button></div></div></footer>
 </div>
 <script>
 /* Simulador de Rede Cisco — arquivo único.
@@ -555,10 +559,14 @@ show ip interface brief</pre>PC: <code>ip 192.168.1.10 255.255.255.0 192.168.1.1
 /* ============================================================
    1. Estado, constantes e tabelas de comandos
    ============================================================ */
-const $ = (s) => document.querySelector(s),
-  svg = $('#cv'),
-  out = $('#out'),
-  inp = $('#in');
+let TWA = null,
+  out,
+  inp;
+const TWID = { '#term': 'el', '#tt': 'tt', '#pr': 'pr', '#out': 'out', '#in': 'inp', '#pwb': 'pwb', '#hwb': 'hwb', '#pfw': 'pfw', '#tmin': 'tmin', '#tx': 'tx' },
+  $ = (s) => (TWA && TWID[s] ? TWA[TWID[s]] : document.querySelector(s)),
+  svg = $('#cv');
+out = $('#out');
+inp = $('#in');
 let D = [],
   nid = 1,
   tool = 'sel',
@@ -2784,7 +2792,9 @@ const CMDS = [
 const PR = (d) =>
   asks[d.id]
     ? asks[d.id].p
-    : d.mt
+    : d.pf
+      ? pfPrompt(d)
+      : d.mt
       ? '[admin@' + d.name + '] > '
       : d.hp
         ? d.name +
@@ -2839,9 +2849,10 @@ function mk(t) {
     zc = t == 'z',
     fs = t == 'y',
     cm = t == 'g',
-    sq = t == 'q';
+    sq = t == 'q',
+    pk = t == 'k';
   if (sv || nbk || ph || pr || wc || cm || sq) t = 'p';
-  if (so || zc || fs) t = 'r';
+  if (so || zc || fs || pk) t = 'r';
   if (hp || l3 || hub) t = 's';
   if (fw || mt) t = 'r';
   const base = sv
@@ -2862,8 +2873,7 @@ function mk(t) {
                   ? 'Hub'
                   : mt
                     ? 'MikroTik'
-                    : sq
-                      ? 'Celular'
+                    : pk ? 'pfSense' : sq ? 'Celular'
                       : cm
                         ? 'Camera'
                         : fs
@@ -2919,6 +2929,7 @@ function mk(t) {
   if (fs) frsInit(d);
   if (cm) camInit(d);
   if (sq) phoneInit(d);
+  if (pk) pfInit(d);
   if (wc) d.wlc = { wlans: [{ ssid: 'Corp', sec: 'wpa2', key: '12345678', vlan: 0, rad: '', rsec: '' }] };
   if (hp) {
     d.hp = true;
@@ -2941,7 +2952,7 @@ function sample() {
   D = [];
   NT = [];
   nid = 1;
-  closeT();
+  closeAllT();
   const p1 = mk('p'),
     p2 = mk('p'),
     s = mk('s'),
@@ -2961,7 +2972,7 @@ function del(d) {
     }
   });
   D = D.filter((x) => x !== d);
-  if (term == d.id) closeT();
+  closeT(d.id);
   save();
   draw();
 }
@@ -3134,6 +3145,13 @@ function fwd(d, dst, ttl, ing) {
       tp({ t: 'natb', d, a: dst, b: nb });
       dst = nb;
       PKT.dst = nb;
+    }
+  }
+  if (d.pf && ing && !PKT.rev) {
+    const pv = pfFilter(d, ing, dst);
+    if (pv) {
+      tp({ t: 'fail', d, why: pv.why });
+      return 'acl';
     }
   }
   if (
@@ -4703,6 +4721,8 @@ function resolve(src, nm) {
   if (!sv) return null;
   const iv = ispDns(src, nm);
   if (iv !== undefined) return iv;
+  const pvd = pfDns(src, nm);
+  if (pvd !== undefined) return pvd;
   const s = D.find((y) => y.srv && y.dnsOn && y.ifs.some((j) => j.ip === sv && !j.sd));
   if (!s || !rch(src, sv, 'udp', 53)) return null;
   const r = (s.dnsRec || []).find((x) => x.n && x.n.toLowerCase() == nm.toLowerCase());
@@ -4734,6 +4754,8 @@ function browse(src, u) {
   if (pw) return pw;
   const cw = camOpen(src, ip);
   if (cw) return cw;
+  const pfo = pfOpen(src, ip);
+  if (pfo) return pfo;
   let s = D.find((y) => y.srv && y.ifs.some((j) => j.ip === ip && !j.sd));
   const okc = rch(src, ip, 'tcp', 80);
   if (!s && okc && PKT.last && PKT.last.srv) s = PKT.last;
@@ -4900,6 +4922,8 @@ function showAcl(d) {
 }
 
 function natBack(d, dst) {
+  const pfr = pfRedirect(d, dst);
+  if (pfr) return pfr;
   if (d.soho && PKT.port && dst === d.ifs[0].ip) {
     const e = (d.soho.pf || []).find((x) => x.pro == PKT.proto && x.ext == PKT.port);
     if (e) {
@@ -5515,6 +5539,7 @@ function exec(d, t) {
 function cli(d, line) {
   const pm = line.match(/^(.*?)\s*\|\s*(\w+)\s+(.+)$/);
   if (pm) return pipe(d, pm);
+  if (d.pf) return pfcli(d, line);
   if (d.hp) return hpcli(d, line);
   if (d.mt) return mtcli(d, line);
   let t = line.split(/\s+/).filter(Boolean);
@@ -5588,6 +5613,7 @@ function cand(d, prev, cu) {
 }
 
 function tab(d) {
+  if (d.pf) return;
   const v = inp.value,
     sp = /\s$/.test(v),
     p = v.trim().split(/\s+/).filter(Boolean),
@@ -5640,7 +5666,19 @@ function pipe(d, m) {
     p = m[3].trim().toLowerCase(),
     L = o.join('\n').split('\n');
   let r;
-  if (k.startsWith('inc')) r = L.filter((x) => x.toLowerCase().includes(p));
+  if (k == 'grep' && d.pf) {
+    let q = m[3].trim(),
+      inv = false,
+      ic = false;
+    while (q.startsWith('-')) {
+      const f = q.split(/\s+/)[0];
+      q = q.slice(f.length).trim();
+      if (f.includes('v')) inv = true;
+      if (f.includes('i')) ic = true;
+    }
+    q = q.replace(/^["']|["']$/g, '');
+    r = L.filter((x) => (ic ? x.toLowerCase().includes(q.toLowerCase()) : x.includes(q)) !== inv);
+  } else if (k.startsWith('inc')) r = L.filter((x) => x.toLowerCase().includes(p));
   else if (k.startsWith('exc')) r = L.filter((x) => !x.toLowerCase().includes(p));
   else if (k.startsWith('beg')) {
     const i = L.findIndex((x) => x.toLowerCase().includes(p));
@@ -6500,7 +6538,7 @@ function endSess(d) {
   d.sess = null;
   d.mode = 'u';
   print(s.console ? 'Console desconectado.' : 'Connection closed by foreign host.');
-  closeT();
+  closeT(d.id);
 }
 
 function startSess(t, src) {
@@ -6518,6 +6556,10 @@ function svcOk(t, tp, u, pw) {
       .filter((k) => k.startsWith('vty'))
       .map((k) => t.lines[k]),
     us = t.users || {};
+  if (t.pf) {
+    if (tp != 'ssh' || !t.pf.ssh) return 'Network error: Connection refused';
+    return u == t.pf.user && pw == t.pf.pass ? '' : 'Access denied';
+  }
   if (t.mt) {
     const m = Object.assign({ admin: '' }, us);
     return u in m && m[u] == pw ? '' : 'Access denied';
@@ -6850,6 +6892,7 @@ function draw() {
   D.forEach(phoneSync);
   D.forEach(pbxSync);
   D.forEach(sohoAuto);
+  D.forEach(pfAuto);
   dc = null;
   TC = null;
   dc6 = null;
@@ -6894,7 +6937,7 @@ function draw() {
     }),
   );
   D.forEach((d) => {
-    h += `<g class='dev' data-id='${d.id}' opacity='${d.off ? 0.35 : 1}' transform='translate(${d.x},${d.y})'>${pend == d.id ? "<circle r='36' fill='none' stroke='#f5a623' stroke-width='3'/>" : ''}${selId == d.id ? "<rect x='-40' y='-32' width='80' height='86' rx='9' fill='none' stroke='#0b6bcb' stroke-width='1.5' stroke-dasharray='4 3'/>" : ''}${ico(d.srv ? 'v' : d.nb ? 'n' : d.hp ? 'h' : d.l3 ? 'l' : d.fw ? 'f' : d.ph ? 't' : d.pr ? 'i' : d.hub ? 'u' : d.mt ? 'm' : d.wlc ? 'w' : d.soho ? 'o' : d.isp ? 'z' : d.frs ? 'y' : d.cam ? 'g' : d.sp ? 'q' : d.type)}<text y='48' text-anchor='middle' font-size='12' font-weight='600' fill='var(--lbl)'>${d.name}</text></g>`;
+    h += `<g class='dev' data-id='${d.id}' opacity='${d.off ? 0.35 : 1}' transform='translate(${d.x},${d.y})'>${pend == d.id ? "<circle r='36' fill='none' stroke='#f5a623' stroke-width='3'/>" : ''}${selId == d.id ? "<rect x='-40' y='-32' width='80' height='86' rx='9' fill='none' stroke='#0b6bcb' stroke-width='1.5' stroke-dasharray='4 3'/>" : ''}${ico(d.srv ? 'v' : d.nb ? 'n' : d.hp ? 'h' : d.l3 ? 'l' : d.fw ? 'f' : d.ph ? 't' : d.pr ? 'i' : d.hub ? 'u' : d.mt ? 'm' : d.wlc ? 'w' : d.soho ? 'o' : d.isp ? 'z' : d.frs ? 'y' : d.cam ? 'g' : d.sp ? 'q' : d.pf ? 'k' : d.type)}<text y='48' text-anchor='middle' font-size='12' font-weight='600' fill='var(--lbl)'>${d.name}</text></g>`;
   });
   LASTH = h;
   svg.innerHTML = `<g id='vp' transform='translate(${VT.x},${VT.y}) scale(${VT.z})'>${areasSvg()}${rangeSvg()}${h}${notesSvg()}</g>`;
@@ -7067,15 +7110,17 @@ function pmenu(d, cb) {
 }
 
 function openT(id) {
+  twEnsure(id);
   term = id;
   $('#term').classList.remove('min');
   $('#tmin').textContent = '–';
   const d = dev(id);
-  $('#hwb').hidden = d.type != 'r' || !!d.mt || !!d.fw;
+  $('#hwb').hidden = d.type != 'r' || !!d.mt || !!d.fw || !!d.pf;
+  $('#pfw').hidden = !d.pf;
   $('#hwb').textContent = 'Módulos';
   $('#term').hidden = false;
   $('#pwb').textContent = d.off ? 'Ligar' : 'Desligar';
-  $('#tt').textContent = d.name + (d.type == 'p' ? ' · Prompt de comando' : ' · CLI');
+  $('#tt').textContent = d.name + (d.type == 'p' ? ' · Prompt de comando' : d.pf ? ' · Console pfSense' : ' · CLI');
   if (!logs[id])
     print(
       d.type == 'p'
@@ -7084,19 +7129,19 @@ function openT(id) {
           ? 'MikroTik RouterOS 6.49\nUse /ip address add, /ip route add, /interface print ou ? para ajuda.'
           : d.hp
             ? 'HP J9776A 2530-24G Switch\nSoftware revision YA.16.10.0003\nDigite ? para listar os comandos.'
-            : 'Pressione Enter e use ? para listar comandos.',
+            : d.pf
+              ? 'pfSense console'
+              : 'Pressione Enter e use ? para listar comandos.',
     );
   out.textContent = logs[id];
   $('#pr').textContent = PR(d);
   if (d.off && !d.booting && !/desligado/.test((logs[id] || '').slice(-120)))
     print('% Equipamento desligado (use o botão Ligar).');
+  if (d.pf && !d.off && !d.booting && d.pf.cmode == 'menu' && !asks[id]) pfMenu(d);
   inp.focus();
 }
 
-function closeT() {
-  term = null;
-  $('#term').hidden = true;
-}
+
 
 function openW(id, t) {
   wd = id;
@@ -7216,7 +7261,8 @@ function rw() {
       `<div class='row'><button id='wadd'>+ Registro</button></div></fieldset>`;
     h += `<fieldset><legend>HTTP</legend><label><span>Ativo</span><input type='checkbox' id='webon'${w.on ? ' checked' : ''}></label><textarea id='webh' rows='3'>${esc(w.html)}</textarea></fieldset><div class='row'><button id='wsv'>Aplicar serviços</button></div>`;
   } else {
-    if (CW && CW.src === d && wout === CWMARK) h += camWeb();
+    if (PFS && PFS.src === d && wout === PFMARK) h += pfWebHtml(true);
+    else if (CW && CW.src === d && wout === CWMARK) h += camWeb();
     else if (PW && PW.src === d && wout === PWMARK) h += prnWeb();
     else if (SW && SW.src === d && wout === SWMARK) h += sohoWeb(d);
     else
@@ -7339,7 +7385,7 @@ function undoRedo(back) {
   D = o.D;
   NT = o.NT || [];
   nid = o.nid;
-  closeT();
+  closeAllT();
   pend = null;
   wd = null;
   dw.hidden = true;
@@ -7397,6 +7443,7 @@ function devMenu(d, e) {
   };
   add('Renomear…', () => renameDev(d, e));
   add(d.off ? 'Ligar' : 'Desligar', () => (d.off ? powerOn(d) : powerOff(d)));
+  if (d.pf) add('Abrir interface web (pfSense)', () => pfPanelOpen(d));
   add('Duplicar', () => dupDev(d.id));
   add('Remover todos os cabos', () => {
     d.ifs.forEach((i, k) => {
@@ -7850,6 +7897,8 @@ function bootText(d) {
     sn6 = 'FTX' + String(1000 + d.id).padStart(7, '0'),
     hash = '###################################################################',
     nif = d.ifs.filter((i) => i.svi == null && !i.lo && !i.tun && i.sub == null).length;
+  if (d.pf)
+    return ['Booting...', 'FreeBSD/amd64 bootstrap loader, Revision 1.2', 'Loading /boot/defaults/loader.conf', '/boot/kernel/kernel text=0x1f4a2c8 data=0x5b2c0 syms=[0x8+0x1b3d38]', 'pfSense ' + d.pf.ver + ' (amd64) starting...', 'Configuring CRON... done.', 'Starting package: Syslog, DHCP, DNS Resolver... done.', 'Starting webConfigurator... done.', 'Bootup complete'];
   if (d.mt)
     return [
       'MikroTik RouterOS 6.49 (c) 1999-2021       http://www.mikrotik.com/',
@@ -7914,15 +7963,10 @@ function bootText(d) {
     'Press RETURN to get started!',
   ];
 }
-function logTo(id, s) {
-  logs[id] = (logs[id] || '') + s + '\n';
-  if (term == id) {
-    out.textContent = logs[id];
-    out.scrollTop = out.scrollHeight;
-  }
-}
+
 function bootFinish(d) {
-  if (d.startup) restore(d, d.startup);
+  if (d.pf) pfApply(d);
+  else if (d.startup) restore(d, d.startup);
   else factory(d);
   d.off = false;
   d.booting = false;
@@ -7932,12 +7976,17 @@ function bootFinish(d) {
   d.cur = -1;
   d.rng = null;
   d.sess = null;
+  if (d.pf) {
+    d.pf.t0 = Date.now();
+    d.pf.cmode = 'menu';
+    pfMenu(d);
+  }
   save();
   draw();
-  if (term == d.id) {
+  twWith(d.id, () => {
     $('#pr').textContent = PR(d);
     $('#pwb').textContent = 'Desligar';
-  }
+  });
 }
 function boot(d) {
   d.off = true;
@@ -7947,6 +7996,7 @@ function boot(d) {
   d.sess = null;
   HSA.clear();
   logs[d.id] = '';
+  delete asks[d.id];
   openT(d.id);
   out.textContent = '';
   draw();
@@ -7960,7 +8010,7 @@ function boot(d) {
       else step();
     } else {
       bootFinish(d);
-      logTo(d.id, '\n' + (d.type == 'p' ? '' : 'Pressione Enter para continuar.'));
+      logTo(d.id, '\n' + (d.type == 'p' || d.pf ? '' : 'Pressione Enter para continuar.'));
     }
   };
   step();
@@ -7969,7 +8019,7 @@ function isCli(d) {
   return (isR(d) || d.type == 's') && !d.hub && !d.soho && !d.isp && !d.frs;
 }
 function powerOff(d) {
-  const dirty = isCli(d) && (d.startup ? snap(d) !== d.startup : true);
+  const dirty = isCli(d) && !d.pf && (d.startup ? snap(d) !== d.startup : true);
   d.off = true;
   d.booting = false;
   d.ifs.forEach((i) => (i.pwr = true));
@@ -7981,10 +8031,10 @@ function powerOff(d) {
   logTo(
     d.id,
     '\n% Equipamento desligado.' +
-      (isCli(d) ? ' A configuração não salva (running-config) será perdida ao ligar.' : ''),
+      (isCli(d) && !d.pf ? ' A configuração não salva (running-config) será perdida ao ligar.' : ''),
   );
   msg(d.name + ' desligado.' + (dirty ? ' Configuração não salva será perdida ao religar.' : ''));
-  if (term == d.id) $('#pwb').textContent = 'Ligar';
+  twWith(d.id, () => ($('#pwb').textContent = 'Ligar'));
 }
 function powerOn(d) {
   if (isCli(d)) {
@@ -12285,6 +12335,11 @@ const G = [
     tip: 'O MikroTik usa notação CIDR (/24).',
     rel: ['rota-padrao'],
   },
+  { id: 'pfsense', t: 'pfSense: console, interface web e firewall', c: 'PC e dispositivos', d: 'pfSense', x: 'web',
+    k: 'pfsense firewall pf regras rules nat port forward dmz wan lan opt1 webgui console menu shell pfctl dhcp dns resolver bloquear liberar',
+    r: 'Firewall e roteador baseado em FreeBSD, com console numerado e interface web.',
+    s: [['Console', 'Opção 2) Set interface(s) IP address', 'define o IP da WAN/LAN, o DHCP e o protocolo da interface web'], ['Navegador', 'https://192.168.1.1  (admin / pfsense)', 'abre a WebGUI; no terminal do pfSense o botão "Interface web" abre em uma guia própria'], ['WebGUI', 'Firewall > Rules > WAN / LAN / OPT1', 'as regras valem na entrada da interface, de cima para baixo; o que nenhuma regra libera é bloqueado'], ['WebGUI', 'Firewall > NAT > Port Forward', 'publica um servidor interno e cria a regra de WAN associada'], ['Console', 'Opção 8) Shell → pfctl -sr | -sn | -ss', 'mostra regras, NAT e estados']],
+    ver: [], tip: 'A LAN sempre pode administrar o firewall (regra anti-lockout). A WAN bloqueia tudo por padrão, inclusive o acesso à WebGUI.', rel: ['nat-pat', 'acl-estendida'], lab: 'pfSense: firewall, NAT e DMZ' },
 ];
 
 /* ============================================================
@@ -13084,6 +13139,20 @@ const SCSOL = {
       },
     ],
   },
+  pfs: () => {
+    const fw = labG('pfSense1'),
+      P = fw.pf;
+    P.cfg.wan.type = 'dhcp';
+    pfApply(fw);
+    draw();
+    dhcpPC('PC-LAN');
+    Object.assign(P.cfg.opt1, { en: true, ip: '172.16.0.1', mask: '255.255.255.0', descr: 'DMZ' });
+    pfApply(fw);
+    draw();
+    P.pfw.push({ id: ++P.seq, proto: 'tcp', ext: '8080', ip: '172.16.0.10', int: '80', descr: 'DMZ web' });
+    P.rules.wan.push({ id: ++P.seq, en: true, act: 'pass', proto: 'tcp', src: 'any', dst: '172.16.0.10', dport: '80', descr: 'NAT DMZ web', log: false });
+    P.pass = 'Novo@123';
+  },
   ecmp2: () => {
     const nets = {
         R1: ['10.0.12.0 0.0.0.3', '10.0.13.0 0.0.0.3', '192.168.1.0 0.0.0.255'],
@@ -13119,6 +13188,7 @@ function scSnap() {
     lab = localStorage.getItem('netsim-lab');
   } catch (e) {}
   return {
+    tw: Object.keys(TW).map(Number),
     D: JSON.stringify(D),
     NT: JSON.stringify(NT),
     nid,
@@ -13152,6 +13222,7 @@ function scRestore(s) {
   save();
   draw();
   if (curLab) labUpdate();
+  s.tw.forEach((id) => dev(id) && openT(id));
 }
 /* ---- verificações ---- */
 function scLab(L) {
@@ -13464,6 +13535,976 @@ function scToggle() {
 $('#scb').onclick = scToggle;
 
 /* ============================================================
+   13b. pfSense: firewall/roteador (modelo, regras, NAT, DHCP, DNS)
+   ============================================================ */
+ICO.k =
+  "<rect x='-30' y='-22' width='60' height='42' rx='5' fill='#212121' stroke='#000'/><path d='M-24 -14h48M-24 -6h48M-24 2h48M-24 10h48' stroke='#424242' stroke-width='2'/><path d='M-24 -14v8M0 -14v8M24 -14v8M-12 -6v8M12 -6v8M-24 2v8M0 2v8M24 2v8' stroke='#424242' stroke-width='2'/><text x='0' y='7' text-anchor='middle' font-size='15' font-weight='800' fill='#ff7043' stroke='#212121' stroke-width='3' paint-order='stroke'>pf</text>";
+const PFK = ['wan', 'lan', 'opt1', 'opt2'],
+  PFN = { wan: 'WAN', lan: 'LAN', opt1: 'OPT1', opt2: 'OPT2' };
+const pfDef = () => ({
+  host: 'pfSense', domain: 'home.arpa', ver: '2.7.2-RELEASE', user: 'admin', pass: 'pfsense', https: true, ssh: false, cmode: 'menu', sysdns: [], natMode: 'auto', gw: '',
+  cfg: {
+    wan: { en: true, type: 'dhcp', ip: '', mask: '255.255.255.0', gw: '', blockPriv: true, blockBogon: true, descr: 'WAN' },
+    lan: { en: true, ip: '192.168.1.1', mask: '255.255.255.0', descr: 'LAN' },
+    opt1: { en: false, ip: '', mask: '255.255.255.0', descr: 'OPT1' },
+    opt2: { en: false, ip: '', mask: '255.255.255.0', descr: 'OPT2' },
+  },
+  dhcp: { lan: { on: true, from: '192.168.1.100', to: '192.168.1.199', dns: '', gw: '' }, opt1: { on: false, from: '', to: '', dns: '', gw: '' }, opt2: { on: false, from: '', to: '', dns: '', gw: '' } },
+  dns: { on: true, over: [] },
+  rules: { wan: [], lan: [{ id: 1, en: true, act: 'pass', proto: 'any', src: 'lan', dst: 'any', dport: '', descr: 'Default allow LAN to any rule', log: false }], opt1: [], opt2: [] },
+  pfw: [], sroutes: [], log: [], states: [], seq: 10,
+});
+function pfInit(d) {
+  d.ifs = ['em0', 'em1', 'em2', 'em3'].map((n) => nif(n, false));
+  d.routes = [];
+  d.pf = pfDef();
+  pfApply(d);
+}
+const pfMask = (b) => dt(b ? (0xffffffff << (32 - b)) >>> 0 : 0);
+const pfCidr = (s) => {
+  const m = String(s).match(/^(\d+\.\d+\.\d+\.\d+)\/(\d+)$/);
+  return m && ipOk(m[1]) && +m[2] >= 0 && +m[2] <= 32 ? { ip: m[1], bits: +m[2], mask: pfMask(+m[2]) } : null;
+};
+function pfApply(d) {
+  const P = d.pf,
+    W = d.ifs[0];
+  PFK.forEach((k, i) => {
+    const c = P.cfg[k],
+      f = d.ifs[i];
+    f.pfn = k;
+    f.sd = !c.en;
+    f.nat = k == 'wan' ? 'outside' : P.natMode == 'auto' ? 'inside' : undefined;
+    if (k == 'wan') {
+      if (c.type == 'static') {
+        f.dh = false;
+        f.ip = c.ip;
+        f.mask = c.mask;
+        f.pfst = 'static';
+      } else {
+        if (f.pfst != 'dhcp') {
+          f.ip = '';
+          f.mask = '';
+          P.gw = '';
+        }
+        f.pfst = 'dhcp';
+        f.dh = true;
+      }
+    } else {
+      f.ip = c.en ? c.ip : '';
+      f.mask = c.mask;
+    }
+  });
+  const gw = P.cfg.wan.type == 'static' ? P.cfg.wan.gw : P.gw;
+  d.routes = (gw ? [{ n: '0.0.0.0', m: '0.0.0.0', via: gw }] : []).concat(P.sroutes.map((r) => ({ n: r.n, m: r.m, via: r.via })));
+  d.dns = P.sysdns[0] || '';
+  d.pools = {};
+  ['lan', 'opt1', 'opt2'].forEach((k) => {
+    const c = P.cfg[k],
+      s = P.dhcp[k],
+      f = d.ifs[PFK.indexOf(k)];
+    if (c.en && f.ip && s.on && ipOk(s.from) && ipOk(s.to)) d.pools[PFN[k]] = { n: dt(net(f.ip, f.mask)), m: f.mask, gw: s.gw || f.ip, dns: s.dns || (P.dns.on ? f.ip : P.sysdns[0] || ''), st: s.from, mx: Math.max(1, ip2n(s.to) - ip2n(s.from) + 1) };
+  });
+  if (P.natMode == 'auto') {
+    d.acls = { 1: { ext: false, e: [parseAce(['permit', 'any'], false)] } };
+    d.natR = [{ acl: '1', ifn: 0, ovl: true }];
+  } else {
+    d.natR = [];
+  }
+  d.name0 = d.name0 || d.name;
+}
+function pfWanDhcp(d) {
+  const w = d.ifs[0],
+    P = d.pf;
+  w.ip = '';
+  w.mask = '';
+  w.dh = true;
+  if (!up(w) || !dhcp(d, w)) return false;
+  P.gw = d.gw || '';
+  if (d.dns) P.sysdns = [d.dns];
+  pfApply(d);
+  return true;
+}
+function pfAuto(d) {
+  if (!d.pf || d.off) return;
+  const c = d.pf.cfg.wan,
+    w = d.ifs[0];
+  if (!c.en || c.type != 'dhcp') return;
+  if (!up(w)) {
+    if (w.ip) {
+      w.ip = '';
+      d.pf.gw = '';
+      pfApply(d);
+    }
+  } else if (!w.ip) pfWanDhcp(d);
+}
+/* ---- filtro de pacotes ---- */
+const pfKey = (d, i) => {
+  const k = d.ifs.indexOf(i);
+  return k >= 0 && k < 4 ? PFK[k] : null;
+};
+const pfPriv = (ip) => /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(ip),
+  pfBogon = (ip) => /^(0\.|127\.|169\.254\.|22[4-9]\.|23\d\.|24\d\.|25[0-5]\.)/.test(ip);
+function pfAddr(d, spec, ip) {
+  if (!spec || spec == 'any') return true;
+  const m = /^(wan|lan|opt1|opt2)(ip)?$/.exec(spec);
+  if (m) {
+    const f = d.ifs[PFK.indexOf(m[1])];
+    if (!f || !f.ip) return false;
+    return m[2] ? ip === f.ip : net(ip, f.mask) === net(f.ip, f.mask);
+  }
+  const c = pfCidr(spec);
+  if (c) return net(ip, c.mask) === net(c.ip, c.mask);
+  return ip === spec;
+}
+function pfPort(spec, p) {
+  if (!spec) return true;
+  if (p == null) return false;
+  const m = String(spec).split('-').map(Number);
+  return m.length == 2 ? p >= m[0] && p <= m[1] : p == m[0];
+}
+function pfLog(d, act, k, src, dst, rule) {
+  const P = d.pf,
+    e = { dt: new Date().toLocaleTimeString('pt-BR'), act, ifn: PFN[k], proto: PKT.proto || 'icmp', src, dst, port: PKT.port || '', rule, n: 1 },
+    f = P.log[0];
+  if (f && f.act == e.act && f.ifn == e.ifn && f.proto == e.proto && f.src == e.src && f.dst == e.dst && f.port == e.port && f.rule == e.rule) f.n++;
+  else {
+    P.log.unshift(e);
+    if (P.log.length > 100) P.log.length = 100;
+  }
+}
+function pfState(d, k, src, dst) {
+  const P = d.pf,
+    key = [k, PKT.proto, src, dst, PKT.port].join('|');
+  if (!P.states.some((s) => s.key == key)) {
+    P.states.unshift({ key, ifn: PFN[k], proto: PKT.proto || 'icmp', src, dst, port: PKT.port || '' });
+    if (P.states.length > 40) P.states.length = 40;
+  }
+}
+function pfFilter(d, ing, dst) {
+  const k = pfKey(d, ing);
+  if (!k) return null;
+  const P = d.pf,
+    c = P.cfg[k],
+    src = PKT.src,
+    port = PKT.port ? +PKT.port : null,
+    pr = PKT.proto || 'icmp';
+  if (!c.en) return null;
+  if (k == 'lan' && pr == 'tcp' && [80, 443, 22].includes(port) && dst === ing.ip) return null;
+  if (k == 'wan' && c.blockPriv && pfPriv(src)) {
+    pfLog(d, 'block', k, src, dst, 'Block private networks from WAN');
+    return { why: 'pfSense bloqueou: rede privada vinda da WAN (Block private networks)' };
+  }
+  if (k == 'wan' && c.blockBogon && pfBogon(src)) {
+    pfLog(d, 'block', k, src, dst, 'Block bogon networks from WAN');
+    return { why: 'pfSense bloqueou: rede bogon vinda da WAN' };
+  }
+  for (const r of P.rules[k]) {
+    if (!r.en) continue;
+    const portOk = r.proto == 'tcp' || r.proto == 'udp' ? pfPort(r.dport, port) : true;
+    if ((r.proto == 'any' || r.proto == pr) && pfAddr(d, r.src, src) && pfAddr(d, r.dst, dst) && portOk) {
+      if (r.act == 'pass') {
+        if (r.log) pfLog(d, 'pass', k, src, dst, r.descr || 'regra ' + r.id);
+        pfState(d, k, src, dst);
+        return null;
+      }
+      pfLog(d, 'block', k, src, dst, r.descr || 'regra ' + r.id);
+      return { why: 'pfSense ' + (r.act == 'reject' ? 'rejeitou' : 'bloqueou') + ' na interface ' + PFN[k] + ' (regra: ' + (r.descr || '#' + r.id) + ')' };
+    }
+  }
+  pfLog(d, 'block', k, src, dst, 'Default deny rule IPv4');
+  return { why: 'pfSense bloqueou na interface ' + PFN[k] + ' (default deny: nenhuma regra libera)' };
+}
+function pfRedirect(d, dst) {
+  if (!d.pf || !PKT.port || dst !== d.ifs[0].ip) return null;
+  const e = d.pf.pfw.find((x) => x.proto == PKT.proto && pfPort(x.ext, +PKT.port));
+  if (!e) return null;
+  PKT.port = e.int || PKT.port;
+  return e.ip;
+}
+function pfDns(src, nm) {
+  const sv = src.dns;
+  if (!sv) return undefined;
+  const p = D.find((y) => y.pf && !y.off && y.pf.dns.on && y.ifs.some((j) => j.ip === sv && !j.sd));
+  if (!p) return undefined;
+  if (!rch(src, sv, 'udp', 53)) return null;
+  const nl = nm.toLowerCase(),
+    o = p.pf.dns.over.find((x) => ((x.h ? x.h + '.' : '') + x.dom).toLowerCase() == nl);
+  if (o) return o.ip;
+  if (nl == (p.pf.host + '.' + p.pf.domain).toLowerCase()) return p.ifs[1].ip;
+  return resolve(p, nm);
+}
+
+/* ============================================================
+   13c. pfSense: console (menu numerado) e shell FreeBSD
+   ============================================================ */
+const pfPrompt = (d) => (d.pf.cmode == 'shell' ? '[' + d.pf.ver + '][admin@' + d.pf.host + '.' + d.pf.domain + ']/root:' : 'Enter an option:');
+const pfAsk = (d, p, cb, hidden) => {
+  asks[d.id] = { p, cb, h: hidden, echo: !hidden };
+};
+function pfMenu(d) {
+  const P = d.pf;
+  P.cmode = 'menu';
+  let s = '\n*** Welcome to pfSense ' + P.ver + ' (amd64) on ' + P.host + ' ***\n\n';
+  PFK.forEach((k, i) => {
+    const c = P.cfg[k];
+    if (!c.en) return;
+    const f = d.ifs[i],
+      v4 = (k == 'wan' && c.type == 'dhcp' ? 'v4/DHCP4: ' : 'v4: ') + (f.ip ? f.ip + '/' + plen(f.mask) : '');
+    s += ' ' + (PFN[k] + ' (' + k + ')').padEnd(16) + '-> ' + f.n.padEnd(10) + '-> ' + v4 + '\n';
+  });
+  s += '\n 0) Logout (SSH only)                  9) pfTop\n 1) Assign Interfaces                 10) Filter Logs\n 2) Set interface(s) IP address       11) Restart webConfigurator\n 3) Reset webConfigurator password    12) PHP shell + pfSense tools\n 4) Reset to factory defaults         13) Update from console\n 5) Reboot system                     14) ' + (P.ssh ? 'Disable' : 'Enable') + ' Secure Shell (sshd)\n 6) Halt system                       15) Restore recent configuration\n 7) Ping host                         16) Restart PHP-FPM\n 8) Shell\n';
+  logTo(d.id, s);
+  pfAsk(d, 'Enter an option: ', (l) => pfMenuCb(d, l));
+}
+const pfBack = (d) => pfMenu(d);
+const pfYes = (d, p, fn) =>
+  pfAsk(d, p, (a) => {
+    if (/^y/i.test(a.trim())) fn();
+    else pfBack(d);
+  });
+function pfPing(d, host, n) {
+  const ip = resolve(d, host);
+  if (!ip) return 'ping: cannot resolve ' + host + ': Host name lookup failure';
+  const ok = rch(d, ip);
+  let s = 'PING ' + host + ' (' + ip + '): 56 data bytes\n';
+  for (let k = 0; k < n; k++) s += ok ? '64 bytes from ' + ip + ': icmp_seq=' + k + ' ttl=64 time=' + (0.4 + k * 0.1).toFixed(3) + ' ms\n' : 'Request timeout for icmp_seq ' + k + '\n';
+  return s + '\n--- ' + host + ' ping statistics ---\n' + n + ' packets transmitted, ' + (ok ? n : 0) + ' packets received, ' + (ok ? '0.0' : '100.0') + '% packet loss';
+}
+function pfLogLines(d) {
+  return d.pf.log
+    .slice(0, 30)
+    .reverse()
+    .map((e) => 'filterlog: ' + e.rule + ',' + e.ifn.toLowerCase() + ',' + e.act + ',in,4,' + e.proto + ',' + e.src + ',' + e.dst + (e.port ? ',' + e.port : '') + (e.n > 1 ? '   (x' + e.n + ')' : ''))
+    .join('\n');
+}
+function pfWiz(d) {
+  const P = d.pf,
+    list = PFK.filter((k) => P.cfg[k].en);
+  let s = '\nAvailable interfaces:\n\n';
+  list.forEach((k, i) => (s += i + 1 + ' - ' + PFN[k] + ' (' + d.ifs[PFK.indexOf(k)].n + ' - ' + (k == 'wan' && P.cfg.wan.type == 'dhcp' ? 'dhcp' : 'static') + ')\n'));
+  logTo(d.id, s);
+  pfAsk(d, 'Enter the number of the interface you wish to configure: ', (a) => {
+    const k = list[+a.trim() - 1];
+    if (!k) return pfBack(d);
+    const N = PFN[k],
+      c = P.cfg[k],
+      st = { type: c.type, ip: c.ip, bits: plen(c.mask), gw: '', dhcp: null };
+    const done = () => {
+      c.type = st.type || c.type;
+      if (st.type != 'dhcp') {
+        c.ip = st.ip;
+        c.mask = pfMask(st.bits);
+        if (k == 'wan') c.gw = st.gw;
+      }
+      if (st.dhcp) Object.assign(P.dhcp[k], st.dhcp);
+      pfApply(d);
+      if (k == 'wan' && c.type == 'dhcp') pfWanDhcp(d);
+      const f = d.ifs[PFK.indexOf(k)];
+      logTo(d.id, '\nPlease wait while the changes are saved to ' + N + '...\n Reloading filter...\n Reloading routing configuration...\n DHCPD...\n\n' + (f.ip ? 'The IPv4 ' + N + ' address has been set to ' + f.ip + '/' + plen(f.mask) + '\nYou can now access the webConfigurator by opening the following URL in your web browser:\n\t\t' + (P.https ? 'https' : 'http') + '://' + f.ip + '/\n' : 'The IPv4 ' + N + ' address has been set to DHCP.\n') + '\nPress <ENTER> to continue.');
+      pfAsk(d, '', () => pfBack(d));
+    };
+    const askDhcp = () => {
+      if (k == 'wan') return pfAsk(d, 'Do you want to revert to HTTP as the webConfigurator protocol? (y/n) ', (h) => { if (/^y/i.test(h)) P.https = false; done(); });
+      pfAsk(d, 'Do you want to enable the DHCP server on ' + N + '? (y/n) ', (y) => {
+        if (!/^y/i.test(y)) {
+          st.dhcp = { on: false };
+          return askHttp();
+        }
+        pfAsk(d, 'Enter the start address of the IPv4 client address range: ', (a1) =>
+          pfAsk(d, 'Enter the end address of the IPv4 client address range: ', (a2) => {
+            st.dhcp = { on: true, from: a1.trim(), to: a2.trim() };
+            askHttp();
+          }),
+        );
+      });
+    };
+    const askHttp = () => pfAsk(d, 'Do you want to revert to HTTP as the webConfigurator protocol? (y/n) ', (h) => { if (/^y/i.test(h)) P.https = false; done(); });
+    const askV6 = () =>
+      pfAsk(d, 'Configure IPv6 address ' + N + ' interface via DHCP6? (y/n) ', () =>
+        pfAsk(d, 'Enter the new ' + N + ' IPv6 address.  Press <ENTER> for none: ', () => askDhcp()),
+      );
+    const askGw = () =>
+      pfAsk(d, 'For a WAN, enter the new ' + N + ' IPv4 upstream gateway address.\nFor a LAN, press <ENTER> for none: ', (g) => {
+        if (g.trim() && !ipOk(g.trim())) {
+          logTo(d.id, 'Invalid IP address entered.');
+          return askGw();
+        }
+        st.gw = g.trim();
+        askV6();
+      });
+    const askBits = () =>
+      pfAsk(d, 'Enter the new ' + N + ' IPv4 subnet bit count (1 to 32):\n> ', (b) => {
+        const n = +b.trim();
+        if (!(n >= 1 && n <= 32)) {
+          logTo(d.id, 'Invalid subnet bit count entered.');
+          return askBits();
+        }
+        st.bits = n;
+        askGw();
+      });
+    const askIp = () =>
+      pfAsk(d, 'Enter the new ' + N + ' IPv4 address.  Press <ENTER> for none:\n> ', (ip) => {
+        if (!ip.trim()) {
+          st.ip = '';
+          return askV6();
+        }
+        if (!ipOk(ip.trim())) {
+          logTo(d.id, 'Invalid IP address entered.');
+          return askIp();
+        }
+        st.ip = ip.trim();
+        askBits();
+      });
+    if (k == 'wan')
+      pfAsk(d, 'Configure IPv4 address ' + N + ' interface via DHCP? (y/n) ', (y) => {
+        if (/^y/i.test(y)) {
+          st.type = 'dhcp';
+          return askV6();
+        }
+        st.type = 'static';
+        askIp();
+      });
+    else {
+      st.type = 'static';
+      askIp();
+    }
+  });
+}
+function pfMenuCb(d, l) {
+  const P = d.pf,
+    o = l.trim(),
+    say = (s) => logTo(d.id, s);
+  if (o === '') return pfBack(d);
+  if (o == '0') {
+    if (d.sess && !d.sess.console) {
+      say('\nConnection to ' + d.name + ' closed.');
+      endSess(d);
+      return;
+    }
+    say('Logout is only available when connected over SSH.');
+    return pfBack(d);
+  }
+  if (o == '1') {
+    say('\nValid interfaces are:\n\n' + d.ifs.map((f) => f.n.padEnd(7) + mac(d, d.ifs.indexOf(f)) + '  (' + (up(f) ? 'up' : 'down') + ') Intel(R) PRO/1000').join('\n') + '\n\nCurrent assignment: WAN=em0 LAN=em1 OPT1=em2 OPT2=em3 (change it in the web interface: Interfaces > Assignments).\n\nPress <ENTER> to continue.');
+    return pfAsk(d, '', () => pfBack(d));
+  }
+  if (o == '2') return pfWiz(d);
+  if (o == '3')
+    return pfYes(d, '\nDo you want to proceed [y|n]? ', () => {
+      P.pass = 'pfsense';
+      P.user = 'admin';
+      say('\nThe webConfigurator admin password has been reset to "pfsense".');
+      pfBack(d);
+    });
+  if (o == '4')
+    return pfYes(d, '\nThe system will be reset to factory defaults and will reboot.\nDo you want to proceed [y|n]? ', () => {
+      d.pf = Object.assign(pfDef(), { cmode: 'menu' });
+      d.ifs[0].ip = '';
+      pfApply(d);
+      say('\nResetting to factory defaults...\nThe system is rebooting now.');
+      boot(d);
+    });
+  if (o == '5')
+    return pfYes(d, '\nDo you want to proceed [y|n]? ', () => {
+      say('\nRebooting...');
+      boot(d);
+    });
+  if (o == '6')
+    return pfYes(d, '\nDo you want to proceed [y|n]? ', () => {
+      say('\nThe system is halting now.');
+      powerOff(d);
+    });
+  if (o == '7')
+    return pfAsk(d, '\nEnter a host name or IP address: ', (h) => {
+      if (h.trim()) say(pfPing(d, h.trim(), 3));
+      say('\nPress <ENTER> to continue.');
+      pfAsk(d, '', () => pfBack(d));
+    });
+  if (o == '8') {
+    P.cmode = 'shell';
+    say('');
+    return;
+  }
+  if (o == '9') {
+    say('pfTop: up 00:12:34, 2 states, 0 rules\nPR  DIR SRC                   DEST                  STATE         AGE\n' + P.states.slice(0, 8).map((s) => (s.proto + '    ').slice(0, 4) + 'In  ' + (s.src + ':').padEnd(22) + (s.dst + (s.port ? ':' + s.port : '')).padEnd(22) + 'ESTABLISHED   00:00:12').join('\n') + '\n\nPress <ENTER> to continue.');
+    return pfAsk(d, '', () => pfBack(d));
+  }
+  if (o == '10') {
+    say(pfLogLines(d) || '(no filter log entries)');
+    say('\nPress <ENTER> to continue.');
+    return pfAsk(d, '', () => pfBack(d));
+  }
+  if (o == '11') say('\nRestarting webConfigurator...\nwebConfigurator restarted.');
+  else if (o == '12') say('\nThe PHP shell is not available in this simulator.');
+  else if (o == '13') say('\nCurrently running ' + P.ver + ' (amd64).\nThe system is up to date.');
+  else if (o == '14') {
+    P.ssh = !P.ssh;
+    say('\nSSHD has been ' + (P.ssh ? 'enabled.' : 'disabled.'));
+  } else if (o == '15') say('\nNo recent configuration backups were found.');
+  else if (o == '16') say('\nRestarting PHP-FPM...\nDone.');
+  pfBack(d);
+}
+/* ---- shell FreeBSD ---- */
+function pfCidrOf(d, spec) {
+  if (spec == 'any' || !spec) return 'any';
+  const m = /^(wan|lan|opt1|opt2)(ip)?$/.exec(spec);
+  if (m) {
+    const f = d.ifs[PFK.indexOf(m[1])];
+    return !f || !f.ip ? 'any' : m[2] ? f.ip : dt(net(f.ip, f.mask)) + '/' + plen(f.mask);
+  }
+  return spec;
+}
+function pfRulesText(d) {
+  const P = d.pf;
+  let s = 'block drop in log all label "Default deny rule IPv4"\n';
+  PFK.forEach((k, i) => {
+    const f = d.ifs[i];
+    if (!P.cfg[k].en) return;
+    if (k == 'wan' && P.cfg.wan.blockPriv) s += 'block drop in quick on ' + f.n + ' inet from { 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 } to any label "Block private networks"\n';
+    P.rules[k].forEach((r) => {
+      if (!r.en) return;
+      s += (r.act == 'pass' ? 'pass' : r.act == 'reject' ? 'block return' : 'block drop') + ' in ' + (r.log ? 'log ' : '') + 'quick on ' + f.n + ' inet' + (r.proto != 'any' ? ' proto ' + r.proto : '') + ' from ' + pfCidrOf(d, r.src) + ' to ' + pfCidrOf(d, r.dst) + (r.dport && (r.proto == 'tcp' || r.proto == 'udp') ? ' port ' + (r.dport.includes('-') ? '= ' + r.dport.replace('-', ':') : '= ' + r.dport) : '') + (r.act == 'pass' ? ' keep state' : '') + ' label "USER_RULE: ' + (r.descr || '') + '"\n';
+    });
+  });
+  return s.trimEnd();
+}
+function pfIfconfig(d, only) {
+  const out = [];
+  d.ifs.forEach((f, i) => {
+    if (only && only != f.n) return;
+    const k = PFK[i],
+      c = d.pf.cfg[k],
+      on = c.en && up(f);
+    out.push(f.n + ': flags=' + (c.en ? '8843<UP,BROADCAST,RUNNING,SIMPLEX,MULTICAST>' : '8802<BROADCAST,SIMPLEX,MULTICAST>') + ' metric 0 mtu 1500\n\tdescription: ' + (c.descr || PFN[k]) + '\n\tether ' + mac(d, i) + (f.ip ? '\n\tinet ' + f.ip + ' netmask 0x' + (ip2n(f.mask) >>> 0).toString(16) + ' broadcast ' + dt(net(f.ip, f.mask) | (~ip2n(f.mask) >>> 0)) : '') + '\n\tmedia: Ethernet autoselect (' + (on ? '1000baseT <full-duplex>' : 'none') + ')\n\tstatus: ' + (on ? 'active' : 'no carrier'));
+  });
+  if (!only || only == 'lo0') out.push('lo0: flags=8049<UP,LOOPBACK,RUNNING,MULTICAST> metric 0 mtu 16384\n\tinet 127.0.0.1 netmask 0xff000000');
+  return out.join('\n');
+}
+function pfcli(d, line) {
+  const P = d.pf,
+    t = line.trim().split(/\s+/).filter(Boolean),
+    say = (s) => print(s);
+  if (P.cmode != 'shell') {
+    pfMenu(d);
+    return;
+  }
+  if (!t.length) return;
+  const c = t[0];
+  if (c == 'exit' || c == 'logout') return pfMenu(d);
+  if (c == 'help') return say('Available commands: ifconfig, netstat -rn, pfctl -sr|-sn|-ss|-si, ping [-c n] host, hostname, uname -a, uptime, date, whoami, id, pwd, ls, cat /conf/config.xml, cat /var/log/filter.log, clog /var/log/filter.log, reboot, halt, clear, exit (back to the menu)');
+  if (c == 'hostname') return say(P.host + '.' + P.domain);
+  if (c == 'uname') return say(t[1] == '-a' ? 'FreeBSD ' + P.host + '.' + P.domain + ' 14.0-CURRENT FreeBSD 14.0-CURRENT #0 plus-RELENG_2_7_2-n255948: amd64' : 'FreeBSD');
+  if (c == 'uptime') return say(new Date().toLocaleTimeString('pt-BR') + '  up 12 mins, 1 user, load averages: 0.08, 0.05, 0.01');
+  if (c == 'date') return say(new Date().toString());
+  if (c == 'whoami') return say('root');
+  if (c == 'id') return say('uid=0(root) gid=0(wheel) groups=0(wheel)');
+  if (c == 'pwd') return say('/root');
+  if (c == 'ls') return say('conf  etc  root  tmp  usr  var');
+  if (c == 'echo') return say(t.slice(1).join(' '));
+  if (c == 'ifconfig') return say(pfIfconfig(d, t[1]));
+  if (c == 'netstat' && /-rn?/.test(t[1] || '')) {
+    let s = 'Routing tables\n\nInternet:\nDestination        Gateway            Flags     Netif Expire\n';
+    d.routes.filter((r) => r.n == '0.0.0.0').forEach((r) => (s += 'default            ' + r.via.padEnd(19) + 'UGS         ' + (nexthop(d, r.via) ? nexthop(d, r.via).i.n : '') + '\n'));
+    s += '127.0.0.1          link#5             UH          lo0\n';
+    d.ifs.forEach((f, i) => {
+      if (f.ip && up(f)) s += (dt(net(f.ip, f.mask)) + '/' + plen(f.mask)).padEnd(19) + ('link#' + (i + 1)).padEnd(19) + 'U           ' + f.n + '\n' + f.ip.padEnd(19) + ('link#' + (i + 1)).padEnd(19) + 'UHS         lo0\n';
+    });
+    d.routes.filter((r) => r.n != '0.0.0.0').forEach((r) => (s += (r.n + '/' + plen(r.m)).padEnd(19) + r.via.padEnd(19) + 'UGS         ' + (nexthop(d, r.via) ? nexthop(d, r.via).i.n : '') + '\n'));
+    return say(s.trimEnd());
+  }
+  if (c == 'pfctl') {
+    const o = t[1] || '';
+    if (o == '-sr') return say(pfRulesText(d));
+    if (o == '-sn') {
+      const w = d.ifs[0];
+      let s = '';
+      if (P.natMode == 'auto') ['lan', 'opt1', 'opt2'].forEach((k) => { const f = d.ifs[PFK.indexOf(k)]; if (P.cfg[k].en && f.ip) s += 'nat on ' + w.n + ' inet from ' + dt(net(f.ip, f.mask)) + '/' + plen(f.mask) + ' to any -> (' + w.n + ') port 1024:65535 \n'; });
+      P.pfw.forEach((r) => (s += 'rdr on ' + w.n + ' inet proto ' + r.proto + ' from any to (' + w.n + ') port ' + r.ext.replace('-', ':') + ' -> ' + r.ip + ' port ' + (r.int || r.ext) + '\n'));
+      return say(s.trimEnd() || 'No NAT rules.');
+    }
+    if (o == '-ss') return say(P.states.map((s) => 'all ' + s.proto + ' ' + s.dst + (s.port ? ':' + s.port : '') + ' <- ' + s.src + '       ' + (s.proto == 'icmp' ? '0:0' : 'ESTABLISHED:ESTABLISHED')).join('\n') || 'No states.');
+    if (o == '-si') return say('Status: Enabled for 0 days 00:12:34           Debug: Urgent\n\nState Table                          Total             Rate\n  current entries                  ' + String(P.states.length).padStart(5) + '\n  searches                          0                0.0/s');
+    return say('Usage: pfctl -sr | -sn | -ss | -si');
+  }
+  if (c == 'ping') {
+    const n = t[1] == '-c' ? Math.min(10, +t[2] || 3) : 3,
+      h = t[t.length - 1];
+    return say(h && h != 'ping' && h != '-c' ? pfPing(d, h, n) : 'usage: ping [-c count] host');
+  }
+  if (c == 'cat' && t[1] == '/conf/config.xml') return say('<?xml version="1.0"?>\n<pfsense>\n\t<version>22.2</version>\n\t<system>\n\t\t<hostname>' + P.host + '</hostname>\n\t\t<domain>' + P.domain + '</domain>\n\t</system>\n\t<interfaces>\n' + PFK.filter((k) => P.cfg[k].en).map((k) => '\t\t<' + k + '>\n\t\t\t<if>' + d.ifs[PFK.indexOf(k)].n + '</if>\n\t\t\t<ipaddr>' + (k == 'wan' && P.cfg.wan.type == 'dhcp' ? 'dhcp' : d.ifs[PFK.indexOf(k)].ip) + '</ipaddr>\n\t\t</' + k + '>').join('\n') + '\n\t</interfaces>\n</pfsense>');
+  if ((c == 'cat' || c == 'clog') && /filter\.log/.test(t[1] || '')) return say(pfLogLines(d) || '');
+  if (c == 'clear') {
+    logs[d.id] = '';
+    out.textContent = '';
+    return;
+  }
+  if (c == 'reboot') {
+    say('Rebooting...');
+    return boot(d);
+  }
+  if (c == 'halt') {
+    say('Halting...');
+    return powerOff(d);
+  }
+  say('sh: ' + c + ': not found');
+}
+
+/* ============================================================
+   13d. pfSense: interface web (WebGUI) em guia própria e pelo Navegador dos PCs
+   ============================================================ */
+let PFS = null;
+const PFMARK = 'Página do pfSense aberta.';
+const PFNAV = {
+  System: [['gen', 'General Setup'], ['rt', 'Routing'], ['usr', 'User Manager'], ['adv', 'Advanced']],
+  Interfaces: [['asg', 'Assignments'], ['wan', 'WAN'], ['lan', 'LAN'], ['opt1', 'OPT1'], ['opt2', 'OPT2']],
+  Firewall: [['rules', 'Rules'], ['pfw', 'NAT: Port Forward'], ['nato', 'NAT: Outbound']],
+  Services: [['dhcp', 'DHCP Server'], ['dns', 'DNS Resolver']],
+  Status: [['dash', 'Dashboard'], ['ifs', 'Interfaces'], ['leases', 'DHCP Leases'], ['fwlog', 'System Logs: Firewall'], ['states', 'States']],
+  Diagnostics: [['ping', 'Ping'], ['reboot', 'Reboot']],
+};
+function pfOpen(src, ip) {
+  const d = D.find((y) => y.pf && !y.off && y.ifs.some((j) => j.ip === ip && !j.sd));
+  if (!d) return null;
+  const P = d.pf;
+  if (!rch(src, ip, 'tcp', P.https ? 443 : 80)) return 'Falha ao conectar em ' + ip + ' (sem rota, cabo ou regra do firewall: a WAN bloqueia o acesso de administração por padrão).';
+  PFS = { src, so: d, ok: false, m: 'Status', p: 'dash', msg: '', err: '', conf: false, out: '', rk: 'lan', dk: 'lan' };
+  return PFMARK;
+}
+const pfMaskBits = (m) => plen(m);
+function pfUp(d) {
+  const s = Math.floor((Date.now() - (d.pf.t0 || (d.pf.t0 = Date.now()))) / 1000),
+    h = Math.floor(s / 3600),
+    m = Math.floor((s % 3600) / 60);
+  return (h ? h + ' Hour' + (h > 1 ? 's ' : ' ') : '') + m + ' Minute' + (m == 1 ? '' : 's') + ' ' + (s % 60) + ' Seconds';
+}
+function pfWebHtml(embedded) {
+  const S = PFS,
+    d = S.so,
+    P = d.pf,
+    fld = (id, lb, v, extra) => `<label><span>${lb}</span><input type='text' id='${id}' value='${esc(v == null ? '' : v)}' ${extra || ''}></label>`,
+    chk = (id, lb, b) => `<label><span>${lb}</span><input type='checkbox' id='${id}'${b ? ' checked' : ''}></label>`,
+    sel = (id, lb, opts, cv) => `<label><span>${lb}</span><select id='${id}'>${opts.map(([v, t]) => `<option value='${v}'${String(cv) == String(v) ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`,
+    btn = (a, t, x) => `<button data-pfw='${a}' ${x || ''}>${t}</button>`,
+    tabs = (items, cur, a) => `<div class='row' style='flex-wrap:wrap;margin:4px 0'>${items.map(([k, n]) => `<button data-pfw='${a}' data-k='${k}'${cur == k ? " style='font-weight:700'" : ''}>${n}</button>`).join('')}</div>`,
+    ifsOn = PFK.filter((k) => P.cfg[k].en),
+    addrOpts = [['any', 'any'], ['lan', 'LAN net'], ['lanip', 'LAN address'], ['wan', 'WAN net'], ['wanip', 'WAN address'], ['opt1', 'OPT1 net'], ['opt1ip', 'OPT1 address'], ['opt2', 'OPT2 net'], ['opt2ip', 'OPT2 address']],
+    tbl = (head, rows) => `<table style='width:100%;font-size:12.5px;border-collapse:collapse'><tr>${head.map((h) => `<th align='left' style='border-bottom:1px solid var(--bd)'>${h}</th>`).join('')}</tr>${rows || `<tr><td colspan='${head.length}' style='color:var(--mu)'>none</td></tr>`}</table>`,
+    row = (cells) => `<tr>${cells.map((c) => `<td style='padding:2px 4px;border-top:1px solid var(--bd)'>${c}</td>`).join('')}</tr>`;
+  let h = '';
+  if (embedded) h += `<div class='row'><input type='text' id='wurl' placeholder='https://192.168.1.1' value='${esc(wurl)}'><button id='wgo'>Go</button><button data-pfp='pop' title='Open the pfSense WebGUI in its own tab'>Open in a new tab ↗</button></div>`;
+  h += `<div data-pfscope style='border:1px solid var(--bd);border-radius:8px;padding:8px;margin-top:6px;background:var(--pn)'><div class='row' style='background:#212121;color:#fff;border-radius:6px;padding:4px 8px'><b style='flex:1;color:#ff7043'>pf<span style='color:#fff'>sense</span> <span style='font-size:11px;color:#bbb'>${esc(P.ver)}</span></b>${S.ok ? `<span style='font-size:12px'>${esc(P.user)}@${esc(P.host)}.${esc(P.domain)}</span><button data-pfw='out'>Logout</button>` : ''}</div>`;
+  if (!S.ok) {
+    h += `<div style='max-width:320px;margin:10px auto'><b>Login to pfSense</b>${fld('pw_u', 'Username', '')}<label><span>Password</span><input type='password' id='pw_p'></label><div class='row'>${btn('login', 'Sign In')}</div><div style='color:#c62828;font-size:13px'>${esc(S.err)}</div></div></div>`;
+    return h;
+  }
+  h += `<div class='row' style='flex-wrap:wrap;margin:6px 0'>${Object.keys(PFNAV).map((m) => `<button data-pfw='menu' data-k='${m}'${S.m == m ? " style='font-weight:700;background:#ff7043;color:#fff'" : ''}>${m}</button>`).join('')}</div>${tabs(PFNAV[S.m], S.p, 'sub')}`;
+  if (S.msg) h += `<div style='background:#e8f5e9;color:#1b5e20;border-radius:6px;padding:4px 8px;margin:4px 0;font-size:13px'>${esc(S.msg)}</div>`;
+  if (S.err) h += `<div style='background:#ffebee;color:#b71c1c;border-radius:6px;padding:4px 8px;margin:4px 0;font-size:13px'>${esc(S.err)}</div>`;
+  const p = S.p,
+    title = (S.m + ' / ' + (PFNAV[S.m].find((x) => x[0] == p) || ['', p])[1]).replace(/ \/ (WAN|LAN|OPT\d)$/, ' / Interfaces / $1');
+  h += `<div style='font-size:15px;margin:4px 0'><b>${title}</b></div>`;
+  if (p == 'dash') {
+    const gw = P.cfg.wan.type == 'static' ? P.cfg.wan.gw : P.gw;
+    h += `<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px'><fieldset><legend>System Information</legend>${tbl(['', ''], [['Name', esc(P.host + '.' + P.domain)], ['Version', esc(P.ver) + ' (amd64)'], ['Platform', 'pfSense (simulated)'], ['Uptime', esc(pfUp(d))], ['DNS server(s)', esc(P.sysdns.join(', ') || '-')], ['CPU Usage', '3%'], ['State table size', P.states.length + '% (' + P.states.length + '/100000)']].map((r) => row(r)).join(''))}</fieldset><fieldset><legend>Interfaces</legend>${tbl(['Interface', 'Status', 'Address'], PFK.filter((k) => P.cfg[k].en).map((k) => { const f = d.ifs[PFK.indexOf(k)]; return row([PFN[k] + ' (' + f.n + ')', up(f) ? '<span style="color:#2e7d32">▲ up</span>' : '<span style="color:#c62828">▼ down</span>', f.ip ? esc(f.ip) + '/' + plen(f.mask) : (k == 'wan' ? 'DHCP: no lease' : '-')]); }).join(''))}</fieldset><fieldset><legend>Services Status</legend>${tbl(['Service', 'Status'], [['dhcpd', ['lan', 'opt1', 'opt2'].some((k) => P.dhcp[k].on && P.cfg[k].en) ? '▶ running' : '■ stopped'], ['unbound', P.dns.on ? '▶ running' : '■ stopped'], ['sshd', P.ssh ? '▶ running' : '■ stopped'], ['nginx (webConfigurator)', '▶ running']].map((r) => row(r)).join(''))}</fieldset><fieldset><legend>Gateways</legend>${tbl(['Name', 'Gateway', 'Status'], gw ? row([P.cfg.wan.type == 'dhcp' ? 'WAN_DHCP' : 'WANGW', esc(gw), rch(d, gw) ? '<span style="color:#2e7d32">Online</span>' : '<span style="color:#c62828">Offline</span>']) : '')}</fieldset></div>`;
+  } else if (p == 'ifs') h += tbl(['Interface', 'Status', 'IPv4', 'MAC', 'Media'], PFK.filter((k) => P.cfg[k].en).map((k) => { const f = d.ifs[PFK.indexOf(k)]; return row([PFN[k] + ' (' + f.n + ')', up(f) ? 'up' : 'no carrier', esc(f.ip || '-'), mac(d, PFK.indexOf(k)), up(f) ? '1000baseT &lt;full-duplex&gt;' : 'none']); }).join(''));
+  else if (p == 'leases') h += tbl(['IP address', 'MAC address', 'Hostname', 'Interface'], Object.keys(d.leases || {}).map((k) => { const [id, n] = k.split(':'), c = dev(+id), ip = d.leases[k]; return row([esc(ip), c ? mac(c, +n || 0) : '-', c ? esc(c.name) : '-', PFK.map((q) => (d.ifs[PFK.indexOf(q)].ip && net(ip, d.ifs[PFK.indexOf(q)].mask) === net(d.ifs[PFK.indexOf(q)].ip, d.ifs[PFK.indexOf(q)].mask) ? PFN[q] : '')).join('')]); }).join(''));
+  else if (p == 'fwlog') h += `${tbl(['Time', 'Act', 'If', 'Source', 'Destination', 'Proto', 'Rule'], P.log.slice(0, 50).map((e) => row([esc(e.dt), e.act == 'pass' ? '<span style="color:#2e7d32">✔ pass</span>' : '<span style="color:#c62828">✖ block</span>', esc(e.ifn), esc(e.src), esc(e.dst + (e.port ? ':' + e.port : '')), esc(e.proto), esc(e.rule) + (e.n > 1 ? ' (x' + e.n + ')' : '')])).join(''))}<div class='row'>${btn('logclr', 'Clear log')}</div>`;
+  else if (p == 'states') h += `${tbl(['Interface', 'Proto', 'Source', 'Destination', 'State'], P.states.map((s) => row([esc(s.ifn), esc(s.proto), esc(s.src), esc(s.dst + (s.port ? ':' + s.port : '')), s.proto == 'icmp' ? '0:0' : 'ESTABLISHED:ESTABLISHED'])).join(''))}<div class='row'>${btn('stclr', 'Reset states')}</div>`;
+  else if (p == 'gen') h += `${fld('pw_hn', 'Hostname', P.host)}${fld('pw_dm', 'Domain', P.domain)}${fld('pw_d1', 'DNS Server 1', P.sysdns[0] || '')}${fld('pw_d2', 'DNS Server 2', P.sysdns[1] || '')}<div class='row'>${btn('gen', 'Save')}</div>`;
+  else if (p == 'rt') h += `<div><b>Gateways</b></div>${tbl(['Name', 'Interface', 'Gateway'], (P.cfg.wan.type == 'static' ? P.cfg.wan.gw : P.gw) ? row([P.cfg.wan.type == 'dhcp' ? 'WAN_DHCP' : 'WANGW', 'WAN', esc(P.cfg.wan.type == 'static' ? P.cfg.wan.gw : P.gw)]) : '')}<div style='margin-top:6px'><b>Static Routes</b></div>${tbl(['Network', 'Gateway', 'Description', ''], P.sroutes.map((r, i) => row([esc(r.n + '/' + plen(r.m)), esc(r.via), esc(r.descr || ''), btn('rtdel', 'Delete', `data-k='${i}'`)])).join(''))}<fieldset><legend>Add route</legend>${fld('pw_rn', 'Destination network (CIDR)', '')}${fld('pw_rg', 'Gateway', '')}${fld('pw_rd', 'Description', '')}<div class='row'>${btn('rtadd', 'Add')}</div></fieldset>`;
+  else if (p == 'usr') h += `<div>User: <b>${esc(P.user)}</b></div><label><span>Current password</span><input type='password' id='pw_o'></label><label><span>New password</span><input type='password' id='pw_n1'></label><label><span>Confirm</span><input type='password' id='pw_n2'></label><div class='row'>${btn('usr', 'Save')}</div>`;
+  else if (p == 'adv') h += `${sel('pw_pr', 'webConfigurator protocol', [['https', 'HTTPS (SSL/TLS)'], ['http', 'HTTP']], P.https ? 'https' : 'http')}${chk('pw_ss', 'Enable Secure Shell (SSH)', P.ssh)}<div style='font-size:12px;color:var(--mu)'>Anti-lockout rule: always enabled (LAN may reach this firewall on ports 80, 443 and 22).</div><div class='row'>${btn('adv', 'Save')}</div>`;
+  else if (p == 'asg') h += tbl(['Interface', 'Network port', 'MAC'], PFK.map((k, i) => row([PFN[k] + (P.cfg[k].en ? '' : ' (disabled)'), d.ifs[i].n, mac(d, i)])).join(''));
+  else if (p == 'wan') {
+    const c = P.cfg.wan,
+      f = d.ifs[0];
+    h += `${chk('pw_en', 'Enable interface', c.en)}${fld('pw_ds', 'Description', c.descr)}${sel('pw_ty', 'IPv4 Configuration Type', [['dhcp', 'DHCP'], ['static', 'Static IPv4']], c.type)}${fld('pw_ip', 'IPv4 Address', c.type == 'static' ? c.ip : f.ip)}${sel('pw_bt', 'Subnet mask (bits)', Array.from({ length: 32 }, (_, i) => [i + 1, String(i + 1)]), plen(c.type == 'static' ? c.mask : f.mask || '255.255.255.0'))}${fld('pw_gw', 'Upstream Gateway', c.type == 'static' ? c.gw : P.gw)}${chk('pw_bp', 'Block private networks and loopback addresses', c.blockPriv)}${chk('pw_bg', 'Block bogon networks', c.blockBogon)}<div class='row'>${btn('ifs', 'Save', "data-k='wan'")}${c.type == 'dhcp' ? btn('renew', 'Renew DHCP lease') : ''}</div>`;
+  } else if (['lan', 'opt1', 'opt2'].includes(p)) {
+    const c = P.cfg[p],
+      f = d.ifs[PFK.indexOf(p)];
+    h += `${p != 'lan' ? chk('pw_en', 'Enable interface', c.en) + fld('pw_ds', 'Description', c.descr) : ''}${fld('pw_ip', 'IPv4 Address', c.ip)}${sel('pw_bt', 'Subnet mask (bits)', Array.from({ length: 32 }, (_, i) => [i + 1, String(i + 1)]), plen(c.mask))}<div class='row'>${btn('ifs', 'Save', `data-k='${p}'`)}</div>`;
+  } else if (p == 'rules') {
+    const k = ifsOn.includes(S.rk) ? S.rk : 'lan',
+      R = P.rules[k];
+    h += `${tabs(ifsOn.map((q) => [q, PFN[q]]), k, 'rtab')}${tbl(['', 'Proto', 'Source', 'Dest.', 'Port', 'Description', 'Actions'], R.map((r, i) => row([r.act == 'pass' ? '<span style="color:#2e7d32">✔</span>' : r.act == 'reject' ? '<span style="color:#ef6c00">✖ rej</span>' : '<span style="color:#c62828">✖</span>', esc(r.proto == 'any' ? '*' : r.proto.toUpperCase()), esc(r.src == 'any' ? '*' : r.src), esc(r.dst == 'any' ? '*' : r.dst), esc(r.dport || '*'), esc(r.descr || '') + (r.en ? '' : ' <i>(disabled)</i>') + (r.log ? ' 📝' : ''), `<button data-pfw='rup' data-k='${i}'>↑</button><button data-pfw='rdn' data-k='${i}'>↓</button><button data-pfw='rtg' data-k='${i}'>${r.en ? 'Disable' : 'Enable'}</button><button data-pfw='rdel' data-k='${i}'>Delete</button>`])).join(''))}<div style='font-size:12px;color:var(--mu)'>Rules are evaluated top to bottom (first match wins). Traffic that no rule passes is blocked (default deny).</div><fieldset><legend>Add rule to ${PFN[k]}</legend>${sel('pw_a', 'Action', [['pass', 'Pass'], ['block', 'Block'], ['reject', 'Reject']], 'pass')}${sel('pw_pr', 'Protocol', [['any', 'Any'], ['tcp', 'TCP'], ['udp', 'UDP'], ['icmp', 'ICMP']], 'tcp')}${sel('pw_s', 'Source', addrOpts, 'any')}${fld('pw_sc', 'Source (custom IP or CIDR)', '')}${sel('pw_d', 'Destination', addrOpts, 'any')}${fld('pw_dc', 'Destination (custom IP or CIDR)', '')}${fld('pw_dp', 'Destination port (number or a-b)', '')}${fld('pw_ds', 'Description', '')}${chk('pw_lg', 'Log packets matched by this rule', false)}<div class='row'>${btn('radd', 'Add rule', `data-k='${k}'`)}</div></fieldset>`;
+  } else if (p == 'pfw') h += `${tbl(['Proto', 'Dest. ports (WAN)', 'NAT IP', 'NAT ports', 'Description', ''], P.pfw.map((r, i) => row([esc(r.proto.toUpperCase()), esc(r.ext), esc(r.ip), esc(r.int || r.ext), esc(r.descr || ''), btn('pfdel', 'Delete', `data-k='${i}'`)])).join(''))}<fieldset><legend>Add port forward (interface WAN)</legend>${sel('pw_pp', 'Protocol', [['tcp', 'TCP'], ['udp', 'UDP']], 'tcp')}${fld('pw_pe', 'Destination port range (WAN address)', '')}${fld('pw_pi', 'Redirect target IP', '')}${fld('pw_pt', 'Redirect target port', '')}${fld('pw_pd', 'Description', '')}${sel('pw_pa', 'Filter rule association', [['rule', 'Add associated filter rule'], ['none', 'None']], 'rule')}<div class='row'>${btn('pfadd', 'Save')}</div></fieldset>`;
+  else if (p == 'nato') h += `${sel('pw_nm', 'Outbound NAT Mode', [['auto', 'Automatic outbound NAT rule generation'], ['off', 'Disable Outbound NAT rule generation (no NAT)']], P.natMode)}<div class='row'>${btn('nato', 'Save')}</div><div style='font-size:12.5px'>${P.natMode == 'auto' ? ['lan', 'opt1', 'opt2'].filter((k) => P.cfg[k].en && d.ifs[PFK.indexOf(k)].ip).map((k) => 'Automatic rule: ' + dt(net(d.ifs[PFK.indexOf(k)].ip, d.ifs[PFK.indexOf(k)].mask)) + '/' + plen(d.ifs[PFK.indexOf(k)].mask) + ' → WAN address (port 1024-65535)').join('<br>') : 'No outbound NAT: private addresses will leave the WAN untranslated.'}</div>`;
+  else if (p == 'dhcp') {
+    const lk = ['lan', 'opt1', 'opt2'].filter((k) => P.cfg[k].en),
+      k = lk.includes(S.dk) ? S.dk : 'lan',
+      s = P.dhcp[k];
+    h += `${tabs(lk.map((q) => [q, PFN[q]]), k, 'dtab')}${chk('pw_on', 'Enable DHCP server on ' + PFN[k] + ' interface', s.on)}${fld('pw_fr', 'Range from', s.from)}${fld('pw_to', 'Range to', s.to)}${fld('pw_dn', 'DNS servers (optional)', s.dns)}${fld('pw_gw', 'Gateway (optional)', s.gw)}<div class='row'>${btn('dhcp', 'Save', `data-k='${k}'`)}</div><div style='font-size:12px;color:var(--mu)'>Subnet: ${esc(d.ifs[PFK.indexOf(k)].ip ? dt(net(d.ifs[PFK.indexOf(k)].ip, d.ifs[PFK.indexOf(k)].mask)) + '/' + plen(d.ifs[PFK.indexOf(k)].mask) : '-')}</div>`;
+  } else if (p == 'dns') h += `${chk('pw_on', 'Enable DNS Resolver (unbound)', P.dns.on)}<div class='row'>${btn('dns', 'Save')}</div><div style='margin-top:6px'><b>Host Overrides</b></div>${tbl(['Host', 'Domain', 'IP', ''], P.dns.over.map((o, i) => row([esc(o.h), esc(o.dom), esc(o.ip), btn('dnsdel', 'Delete', `data-k='${i}'`)])).join(''))}<fieldset><legend>Add host override</legend>${fld('pw_h', 'Host', '')}${fld('pw_dm', 'Domain', P.domain)}${fld('pw_ip', 'IP address', '')}<div class='row'>${btn('dnsadd', 'Add')}</div></fieldset>`;
+  else if (p == 'ping') h += `${fld('pw_ph', 'Hostname or IP address', S.ph || '')}${sel('pw_pc', 'Count', [1, 2, 3, 5, 10].map((x) => [x, x]), S.pc || 3)}<div class='row'>${btn('ping', 'Ping')}</div><pre style='background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px;font-size:12px;white-space:pre-wrap'>${esc(S.out || '')}</pre>`;
+  else if (p == 'reboot') h += `<div>Click "Reboot" to reboot the system. The WebGUI will be unavailable until it finishes booting.</div><div class='row'>${btn('reboot', S.conf ? 'Confirm reboot' : 'Reboot')}</div>`;
+  return h + '</div>';
+}
+function pfWebAct(a, t, sc) {
+  const S = PFS,
+    d = S.so,
+    P = d.pf,
+    v = (id) => {
+      const e = sc.querySelector('#' + id);
+      return e ? String(e.value).trim() : '';
+    },
+    k = (id) => !!(sc.querySelector('#' + id) || {}).checked;
+  S.msg = '';
+  S.err = '';
+  const ok = () => (S.msg = 'The changes have been applied successfully.');
+  if (a == 'login') {
+    if (v('pw_u') == P.user && sc.querySelector('#pw_p').value == P.pass) {
+      S.ok = true;
+      S.m = 'Status';
+      S.p = 'dash';
+    } else S.err = 'Username or Password incorrect';
+    return;
+  }
+  if (a == 'out') {
+    S.ok = false;
+    return;
+  }
+  if (!S.ok) return;
+  if (a == 'menu') {
+    S.m = t.dataset.k;
+    S.p = PFNAV[S.m][0][0];
+    S.conf = false;
+  } else if (a == 'sub') {
+    S.p = t.dataset.k;
+    S.conf = false;
+  } else if (a == 'rtab') S.rk = t.dataset.k;
+  else if (a == 'dtab') S.dk = t.dataset.k;
+  else if (a == 'logclr') P.log = [];
+  else if (a == 'stclr') P.states = [];
+  else if (a == 'gen') {
+    if (!/^[A-Za-z0-9-]+$/.test(v('pw_hn'))) S.err = 'The hostname may only contain letters, numbers and hyphens.';
+    else if (!v('pw_dm')) S.err = 'Enter a domain.';
+    else if ([v('pw_d1'), v('pw_d2')].some((x) => x && !ipOk(x))) S.err = 'Invalid DNS server address.';
+    else {
+      P.host = v('pw_hn');
+      P.domain = v('pw_dm');
+      P.sysdns = [v('pw_d1'), v('pw_d2')].filter(Boolean);
+      pfApply(d);
+      ok();
+    }
+  } else if (a == 'rtadd') {
+    const c = pfCidr(v('pw_rn')),
+      g = v('pw_rg');
+    if (!c) S.err = 'Invalid destination network (use CIDR, e.g. 10.9.0.0/24).';
+    else if (!ipOk(g)) S.err = 'Invalid gateway.';
+    else if (!nexthop(d, g) || nexthop(d, g).nh !== g) S.err = 'The gateway must be in a directly connected network.';
+    else {
+      P.sroutes.push({ n: dt(net(c.ip, c.mask)), m: c.mask, via: g, descr: v('pw_rd') });
+      pfApply(d);
+      ok();
+    }
+  } else if (a == 'rtdel') {
+    P.sroutes.splice(+t.dataset.k, 1);
+    pfApply(d);
+    ok();
+  } else if (a == 'usr') {
+    if (sc.querySelector('#pw_o').value != P.pass) S.err = 'The current password is incorrect.';
+    else if (sc.querySelector('#pw_n1').value.length < 4) S.err = 'The new password must have at least 4 characters.';
+    else if (sc.querySelector('#pw_n1').value != sc.querySelector('#pw_n2').value) S.err = 'The passwords do not match.';
+    else {
+      P.pass = sc.querySelector('#pw_n1').value;
+      S.msg = 'Password changed.';
+    }
+  } else if (a == 'adv') {
+    P.https = v('pw_pr') == 'https';
+    P.ssh = k('pw_ss');
+    ok();
+  } else if (a == 'renew') S.msg = pfWanDhcp(d) ? 'DHCP lease obtained: ' + d.ifs[0].ip : (S.err = 'No DHCP server answered on WAN.');
+  else if (a == 'ifs') {
+    const q = t.dataset.k,
+      c = P.cfg[q],
+      bits = +v('pw_bt');
+    if (q == 'wan') {
+      const ty = v('pw_ty');
+      if (ty == 'static' && (!ipOk(v('pw_ip')) || (v('pw_gw') && !ipOk(v('pw_gw'))))) S.err = 'Invalid IPv4 address or gateway.';
+      else {
+        c.en = k('pw_en');
+        c.descr = v('pw_ds') || 'WAN';
+        c.type = ty;
+        if (ty == 'static') {
+          c.ip = v('pw_ip');
+          c.mask = pfMask(bits);
+          c.gw = v('pw_gw');
+        }
+        c.blockPriv = k('pw_bp');
+        c.blockBogon = k('pw_bg');
+        pfApply(d);
+        if (ty == 'dhcp' && c.en) pfWanDhcp(d);
+        ok();
+      }
+    } else if (v('pw_ip') && !ipOk(v('pw_ip'))) S.err = 'Invalid IPv4 address.';
+    else if (q != 'lan' && k('pw_en') && !v('pw_ip')) S.err = 'An enabled interface needs an IPv4 address.';
+    else {
+      const old = c.ip;
+      if (q != 'lan') {
+        c.en = k('pw_en');
+        c.descr = v('pw_ds') || PFN[q];
+      }
+      c.ip = v('pw_ip');
+      c.mask = pfMask(bits);
+      pfApply(d);
+      ok();
+      if (old && old != c.ip && P.dhcp[q].on) S.msg += ' Note: review the DHCP range of ' + PFN[q] + ' (Services > DHCP Server).';
+    }
+  } else if (a == 'rtg') {
+    const r = P.rules[S.rk][+t.dataset.k];
+    if (r) r.en = !r.en;
+    ok();
+  } else if (a == 'rdel') {
+    P.rules[S.rk].splice(+t.dataset.k, 1);
+    ok();
+  } else if (a == 'rup' || a == 'rdn') {
+    const R = P.rules[S.rk],
+      i = +t.dataset.k,
+      j = a == 'rup' ? i - 1 : i + 1;
+    if (j >= 0 && j < R.length) [R[i], R[j]] = [R[j], R[i]];
+  } else if (a == 'radd') {
+    const kk = t.dataset.k,
+      src = v('pw_sc') || v('pw_s'),
+      dst = v('pw_dc') || v('pw_d'),
+      pr = v('pw_pr'),
+      dp = v('pw_dp'),
+      good = (x) => /^(any|(wan|lan|opt1|opt2)(ip)?)$/.test(x) || ipOk(x) || !!pfCidr(x);
+    if (!good(src) || !good(dst)) S.err = 'Invalid source or destination (use an alias from the list, an IP or a CIDR).';
+    else if (dp && (pr == 'tcp' || pr == 'udp') && !/^\d{1,5}(-\d{1,5})?$/.test(dp)) S.err = 'Invalid port (number or range a-b).';
+    else {
+      P.rules[kk].push({ id: ++P.seq, en: true, act: v('pw_a'), proto: pr, src, dst, dport: pr == 'tcp' || pr == 'udp' ? dp : '', descr: v('pw_ds'), log: k('pw_lg') });
+      ok();
+    }
+  } else if (a == 'pfadd') {
+    const ext = v('pw_pe'),
+      it = v('pw_pt') || (/^\d+$/.test(ext) ? ext : ''),
+      ip = v('pw_pi');
+    if (!/^\d{1,5}(-\d{1,5})?$/.test(ext)) S.err = 'Invalid destination port (number or range a-b).';
+    else if (!ipOk(ip)) S.err = 'Invalid redirect target IP.';
+    else if (it && !/^\d{1,5}$/.test(it)) S.err = 'Invalid redirect target port.';
+    else if (P.pfw.some((x) => x.proto == v('pw_pp') && x.ext == ext)) S.err = 'There is already a port forward for this protocol and port.';
+    else {
+      const e = { id: ++P.seq, proto: v('pw_pp'), ext, ip, int: it, descr: v('pw_pd') };
+      P.pfw.push(e);
+      if (v('pw_pa') == 'rule') P.rules.wan.push({ id: ++P.seq, en: true, act: 'pass', proto: e.proto, src: 'any', dst: ip, dport: it || ext, descr: 'NAT ' + (e.descr || 'port forward'), log: false, nat: e.id });
+      ok();
+    }
+  } else if (a == 'pfdel') {
+    const e = P.pfw[+t.dataset.k];
+    if (e) P.rules.wan = P.rules.wan.filter((r) => r.nat !== e.id);
+    P.pfw.splice(+t.dataset.k, 1);
+    ok();
+  } else if (a == 'nato') {
+    P.natMode = v('pw_nm');
+    pfApply(d);
+    ok();
+  } else if (a == 'dhcp') {
+    const q = t.dataset.k,
+      f = d.ifs[PFK.indexOf(q)],
+      s = P.dhcp[q],
+      on = k('pw_on');
+    if (on && !f.ip) S.err = 'The interface needs a static IPv4 address to run a DHCP server.';
+    else if (on && (!ipOk(v('pw_fr')) || !ipOk(v('pw_to')))) S.err = 'Enter a valid range (from / to).';
+    else if (on && (net(v('pw_fr'), f.mask) !== net(f.ip, f.mask) || net(v('pw_to'), f.mask) !== net(f.ip, f.mask))) S.err = 'The range must be inside the interface subnet.';
+    else if (on && ip2n(v('pw_fr')) > ip2n(v('pw_to'))) S.err = "The range 'from' address cannot be greater than 'to'.";
+    else if ([v('pw_dn'), v('pw_gw')].some((x) => x && !ipOk(x))) S.err = 'Invalid DNS server or gateway.';
+    else {
+      Object.assign(s, { on, from: v('pw_fr'), to: v('pw_to'), dns: v('pw_dn'), gw: v('pw_gw') });
+      pfApply(d);
+      ok();
+    }
+  } else if (a == 'dns') {
+    P.dns.on = k('pw_on');
+    pfApply(d);
+    ok();
+  } else if (a == 'dnsadd') {
+    if (v('pw_h') && !/^[A-Za-z0-9-]+$/.test(v('pw_h'))) S.err = 'Invalid host name.';
+    else if (!v('pw_dm')) S.err = 'Enter a domain.';
+    else if (!ipOk(v('pw_ip'))) S.err = 'Invalid IP address.';
+    else {
+      P.dns.over.push({ h: v('pw_h'), dom: v('pw_dm'), ip: v('pw_ip') });
+      ok();
+    }
+  } else if (a == 'dnsdel') {
+    P.dns.over.splice(+t.dataset.k, 1);
+    ok();
+  } else if (a == 'ping') {
+    S.ph = v('pw_ph');
+    S.pc = +v('pw_pc') || 3;
+    S.out = S.ph ? pfPing(d, S.ph, S.pc) : '';
+    if (!S.ph) S.err = 'Enter a hostname or IP address.';
+  } else if (a == 'reboot') {
+    if (!S.conf) S.conf = true;
+    else {
+      S.conf = false;
+      S.ok = false;
+      logTo(d.id, '\nSystem reboot requested from the WebGUI...');
+      boot(d);
+    }
+  }
+}
+/* ---- guia própria (painel) e integração ---- */
+function pfPanelRender() {
+  const p = document.getElementById('pfg');
+  if (!p || !PFS) return;
+  const d = PFS.so,
+    lan = d.ifs[1].ip || d.ifs[0].ip || '192.168.1.1';
+  p.querySelector('#pfgt').textContent = d.pf.host + '.' + d.pf.domain + ' - ' + (PFS.ok ? PFS.m + ': ' + ((PFNAV[PFS.m].find((x) => x[0] == PFS.p) || [0, PFS.p])[1]) : 'Login');
+  p.querySelector('#pfgu').textContent = (d.pf.https ? 'https://' : 'http://') + lan + '/';
+  p.querySelector('#pfgc').innerHTML = pfWebHtml(false);
+}
+function pfPanelOpen(d, keep) {
+  if (!keep || !PFS || PFS.so !== d) {
+    if (!d.pf) return;
+    PFS = { src: null, so: d, ok: false, m: 'Status', p: 'dash', msg: '', err: '', conf: false, out: '', rk: 'lan', dk: 'lan' };
+  }
+  let p = document.getElementById('pfg');
+  if (!p) {
+    p = document.createElement('div');
+    p.id = 'pfg';
+    p.style.cssText = 'position:fixed;top:48px;right:8px;width:min(820px,calc(100vw - 16px));height:calc(100vh - 70px);display:flex;flex-direction:column;background:var(--pn);color:var(--tx);border:2px solid #ff7043;border-radius:10px;z-index:940;box-shadow:0 10px 32px #0008;box-sizing:border-box';
+    p.innerHTML = `<div class='row' style='background:var(--bg);padding:4px 6px 0;border-radius:8px 8px 0 0'><span style='border:1px solid var(--bd);border-bottom:none;border-radius:8px 8px 0 0;padding:3px 10px;background:var(--pn);font-size:13px;max-width:60%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis' id='pfgt'></span><span style='flex:1'></span><button data-pfp='max' title='Maximize'>⤢</button><button data-pfp='close'>✖</button></div><div class='row' style='padding:4px 6px'><span style='font-size:12px'>🔒</span><div id='pfgu' style='flex:1;border:1px solid var(--bd);border-radius:12px;padding:2px 10px;font-size:13px;background:var(--bg)'></div></div><div id='pfgc' style='overflow:auto;flex:1;padding:4px 8px 10px'></div>`;
+    document.body.appendChild(p);
+  }
+  pfPanelRender();
+}
+function pfRefresh() {
+  pfPanelRender();
+  if (typeof rw == 'function') rw();
+}
+document.addEventListener('click', (e) => {
+  let t = e.target.closest('[data-pfw]');
+  if (t && PFS) {
+    const sc = t.closest('[data-pfscope]');
+    if (!sc) return;
+    pfWebAct(t.dataset.pfw, t, sc);
+    save();
+    draw();
+    return pfRefresh();
+  }
+  t = e.target.closest('[data-pfp]');
+  if (t) {
+    const a = t.dataset.pfp;
+    if (a == 'close') {
+      const p = document.getElementById('pfg');
+      if (p) p.remove();
+    } else if (a == 'max') {
+      const p = document.getElementById('pfg'),
+        m = p.dataset.max != '1';
+      p.dataset.max = m ? '1' : '0';
+      Object.assign(p.style, m ? { top: '0', right: '0', width: '100vw', height: '100vh', borderRadius: '0' } : { top: '48px', right: '8px', width: 'min(820px,calc(100vw - 16px))', height: 'calc(100vh - 70px)', borderRadius: '10px' });
+    } else if (a == 'pop' && PFS) pfPanelOpen(PFS.so, true);
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key == 'Enter' && PFS && !PFS.ok && (e.target.id == 'pw_u' || e.target.id == 'pw_p')) {
+    const sc = e.target.closest('[data-pfscope]');
+    if (sc) {
+      pfWebAct('login', e.target, sc);
+      save();
+      pfRefresh();
+    }
+  }
+});
+$('#pfw').onclick = () => {
+  const d = dev(term);
+  if (d && d.pf) pfPanelOpen(d);
+};
+
+/* ============================================================
+   12u. Terminais em paralelo: uma janela por equipamento
+   ============================================================ */
+const TW = {};
+const TWKEYS = ['tt', 'pr', 'out', 'inp', 'pwb', 'hwb', 'pfw', 'tmin', 'tx'];
+const twTitle = (d) => d.name + (d.sess && d.sess.from ? ' · sessão remota de ' + d.sess.from : d.sess && d.sess.console ? ' · console' : d.type == 'p' ? ' · Prompt de comando' : d.pf ? ' · Console pfSense' : ' · CLI');
+function twAct(id) {
+  const w = TW[id];
+  if (!w) return;
+  TWA = w;
+  term = id;
+  out = w.out;
+  inp = w.inp;
+}
+function twWith(id, fn) {
+  const w = TW[id];
+  if (!w) return;
+  const p = TWA;
+  TWA = w;
+  try {
+    fn();
+  } finally {
+    TWA = p;
+  }
+}
+function twMake(id) {
+  const tpl = document.getElementById('term'),
+    el = document.createElement('section');
+  el.className = 'termw';
+  el.innerHTML = tpl.innerHTML
+    .replace('<pre id="out">', '<pre class="tout" data-r="out">')
+    .replace('<input id="in"', '<input class="tin" data-r="inp"')
+    .replace(/ id="(\w+)"/g, ' data-r="$1"');
+  tpl.parentNode.appendChild(el);
+  const w = { id, el };
+  TWKEYS.forEach((k) => (w[k] = el.querySelector('[data-r="' + k + '"]')));
+  TW[id] = w;
+  const n = (Object.keys(TW).length - 1) % 8;
+  el.style.top = 96 + 26 * n + 'px';
+  el.style.right = 64 + 26 * n + 'px';
+  w.tx.onclick = () => closeT(id);
+  ['tmin', 'pwb', 'hwb', 'pfw'].forEach((k) => (w[k].onclick = tpl.querySelector('#' + k).onclick));
+  w.inp.addEventListener('keydown', (e) => {
+    twAct(id);
+    termKey(e);
+  });
+  el.addEventListener('pointerdown', () => twAct(id), true);
+  el.addEventListener('click', () => {
+    twAct(id);
+    w.inp.focus();
+  });
+  floatPanel(el, (t) => t.closest('.th'), 'term-' + id);
+  return w;
+}
+function twEnsure(id) {
+  if (!dev(id)) return;
+  if (!TW[id]) twMake(id);
+  twAct(id);
+  const el = TW[id].el;
+  ZP.forEach((p) => (p.style.zIndex = p === el ? 19 : Math.min(+p.style.zIndex || 15, 18)));
+}
+function closeT(id) {
+  if (id == null) id = term;
+  const w = TW[id];
+  if (w) {
+    w.el.remove();
+    const i = ZP.indexOf(w.el);
+    if (i >= 0) ZP.splice(i, 1);
+    delete TW[id];
+  }
+  const ids = Object.keys(TW);
+  if (ids.length) twAct(+ids[ids.length - 1]);
+  else {
+    TWA = null;
+    term = null;
+    out = document.getElementById('out');
+    inp = document.getElementById('in');
+  }
+}
+function closeAllT() {
+  Object.keys(TW).forEach((k) => closeT(+k));
+  TWA = null;
+  term = null;
+}
+function logTo(id, s) {
+  logs[id] = (logs[id] || '') + s + '\n';
+  const w = TW[id];
+  if (w) {
+    w.out.textContent = logs[id];
+    w.out.scrollTop = w.out.scrollHeight;
+  }
+}
+
+/* ============================================================
    13. Ferramentas: projetos, calculadora de sub-rede e cenários
    ============================================================ */
 function loadP(o) {
@@ -13476,7 +14517,7 @@ function loadP(o) {
   NT = o.NT || [];
   nid = o.nid || Math.max(0, ...D.map((d) => d.id)) + 1;
   D.forEach((d) => (d.mode = 'u'));
-  closeT();
+  closeAllT();
   for (const k in logs) delete logs[k];
   pend = null;
   save();
@@ -15781,6 +16822,26 @@ const LABS = [
       },
     ],
   },
+  {
+    id: 'pfs', t: '35. pfSense: firewall, NAT e DMZ', lv: 'Avançado',
+    d: 'O pfSense1 protege a rede: WAN para o provedor (ISP1), LAN com um PC e a DMZ (OPT1) com um servidor web (172.16.0.10). A WAN está com um IP fixo errado. Pelo console ("Interface web" no terminal) ou por um PC (https://192.168.1.1, admin / pfsense): coloque a WAN em DHCP; deixe o PC-LAN pegar IP por DHCP do pfSense e abrir www.exemplo.com; ative a interface OPT1 (172.16.0.1/24, descrição DMZ) para que a LAN acesse o site da DMZ sem que a DMZ consiga iniciar conexões para a LAN; publique o site da DMZ na porta WAN 8080 (Firewall > NAT > Port Forward, com a regra associada) para o Externo; e troque a senha padrão do administrador.',
+    build: () => {
+      const isp = addD('z', 'ISP1', 300, 40), fw = addD('k', 'pfSense1', 300, 180), sw = addD('s', 'SW1', 140, 310), pc = addD('p', 'PC-LAN', 60, 430), dmz = addD('v', 'Servidor-DMZ', 480, 310), ext = addD('v', 'Externo', 560, 60);
+      conn(isp, 0, fw, 0); conn(fw, 1, sw, 0); conn(sw, 1, pc, 0); conn(fw, 2, dmz, 0); conn(isp, 2, ext, 0);
+      labIP(ext, '200.200.3.50', '255.255.255.0', '200.200.3.1');
+      labIP(dmz, '172.16.0.10', '255.255.255.0', '172.16.0.1');
+      dmz.web = { on: true, html: '<h1>Site da DMZ</h1>' };
+      Object.assign(fw.pf.cfg.wan, { type: 'static', ip: '10.9.9.2', mask: '255.255.255.252', gw: '10.9.9.1' });
+      pfApply(fw);
+    },
+    goals: [
+      { t: 'WAN em DHCP com IP do provedor (200.200.1.x)', ck: () => { const f = labG('pfSense1'); return f.pf.cfg.wan.type == 'dhcp' && f.ifs[0].ip.startsWith('200.200.1.'); }, hint: 'WebGUI: Interfaces > WAN → IPv4 Configuration Type = DHCP → Save. Ou console, opção 2, interface 1 (WAN), DHCP = y.' },
+      { t: 'PC-LAN recebe IP por DHCP do pfSense e abre www.exemplo.com', ck: () => { const p = labG('PC-LAN'); return !!p.ifs[0].dh && p.ifs[0].ip.startsWith('192.168.1.') && /Exemplo/.test(browse(p, 'http://www.exemplo.com')); }, hint: 'Aba IP do PC-LAN: DHCP. O DNS vem do pfSense (DNS Resolver) e depende de a WAN estar funcionando.' },
+      { t: 'DMZ ativa: a LAN acessa o site da DMZ e a DMZ não alcança a LAN', ck: () => { const p = labG('PC-LAN'), s = labG('Servidor-DMZ'); return !!p.ifs[0].ip && rch(p, '172.16.0.10', 'tcp', 80) && !rch(s, p.ifs[0].ip); }, hint: 'Interfaces > OPT1: Enable, descrição DMZ, IPv4 172.16.0.1/24. Sem regras em OPT1, o pfSense bloqueia tudo que a DMZ iniciar (default deny).' },
+      { t: 'Externo acessa o site da DMZ pela WAN, porta 8080 (port forward)', ck: () => { const f = labG('pfSense1'), w = f.ifs[0].ip; return !!w && w.startsWith('200.200.1.') && rch(labG('Externo'), w, 'tcp', 8080) && !!PKT.last && PKT.last.name == 'Servidor-DMZ'; }, hint: 'Firewall > NAT > Port Forward: TCP, porta 8080, redirecionar para 172.16.0.10 porta 80, com "Add associated filter rule".' },
+      { t: 'Senha padrão do administrador trocada', ck: () => labG('pfSense1').pf.pass != 'pfsense', hint: 'System > User Manager → nova senha. Ou console, opção 3 (isso volta a senha para pfsense: não use para este objetivo).' },
+    ],
+  },
 ];
 function startLab(id, resume, fid) {
   const L = LABS.find((x) => x.id == id);
@@ -15789,7 +16850,7 @@ function startLab(id, resume, fid) {
     D = [];
     NT = [];
     nid = 1;
-    closeT();
+    closeAllT();
     pend = null;
     wd = null;
     dw.hidden = true;
@@ -16299,7 +17360,7 @@ $('#clr').onclick = () => {
   D = [];
   NT = [];
   nid = 1;
-  closeT();
+  closeAllT();
   save();
   draw();
 };
@@ -16569,7 +17630,7 @@ cwc.onclick = (e) => {
     D = [];
     NT = [];
     nid = 1;
-    closeT();
+    closeAllT();
     pend = null;
     wd = null;
     dw.hidden = true;
@@ -16637,7 +17698,7 @@ document.querySelectorAll('[data-ic]').forEach((b) => {
 
 $('#simb').onclick = openSim;
 $('#tx').onclick = closeT;
-inp.addEventListener('keydown', (e) => {
+const termKey = (e) => {
   const d = dev(term);
   if (!d) return;
   const H = (hist[d.id] = hist[d.id] || []);
@@ -16651,7 +17712,7 @@ inp.addEventListener('keydown', (e) => {
     sp = null;
     if (d.booting || d.off) return;
     const A = asks[d.id];
-    print(A ? A.p : PR(d) + ' ' + l);
+    print(A ? (A.echo ? A.p + l : A.p) : PR(d) + ' ' + l);
     if (!A && l.trim()) {
       H.push(l);
       hp[d.id] = H.length;
@@ -16663,7 +17724,7 @@ inp.addEventListener('keydown', (e) => {
     else cli(d, l);
     inp.type = asks[d.id] && asks[d.id].h ? 'password' : 'text';
     $('#pr').textContent = PR(d);
-    $('#tt').textContent = d.name + (d.type == 'p' ? ' · Prompt de comando' : ' · CLI');
+    $('#tt').textContent = twTitle(d);
     save();
     draw();
   } else if (e.key == 'Tab') {
@@ -16678,7 +17739,7 @@ inp.addEventListener('keydown', (e) => {
     hp[d.id] = Math.min(H.length, (hp[d.id] ?? H.length) + 1);
     inp.value = H[hp[d.id]] || '';
   }
-});
+};
 $('#term').addEventListener('click', () => inp.focus());
 try {
   const s = JSON.parse(localStorage.getItem(SK) || 'null');
