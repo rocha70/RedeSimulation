@@ -528,11 +528,21 @@ details pre {
 #tourh{position:fixed;border-radius:10px;border:2px solid var(--ac);box-shadow:0 0 0 9999px rgba(0,0,0,.6);pointer-events:none;transition:all .2s}
 #tourc{position:fixed;width:min(360px,calc(100vw - 24px));box-sizing:border-box;background:var(--pn);color:var(--tx);border:2px solid var(--ac);border-radius:12px;padding:12px 14px;box-shadow:0 10px 32px #0008}
 #tourc code{background:var(--bg);padding:1px 4px;border-radius:4px;font-size:12.5px}
-</style></head><body>
+#gate{position:fixed;inset:0;z-index:5000;background:var(--bg);color:var(--tx);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box}
+body:not(.locked) #gate{display:none}
+body.locked>*:not(#gate):not(script){visibility:hidden}
+#gate .gbox{background:var(--pn);border:2px solid var(--ac);border-radius:14px;padding:18px 20px;width:min(360px,100%);box-shadow:0 10px 32px #0006}
+#gate h2{margin:0 0 4px}
+#gate label{display:block;margin:8px 0;font-size:13px}
+#gate input{width:100%;box-sizing:border-box;margin-top:3px;font-size:15px;padding:6px}
+#gate button{width:100%;margin-top:6px;padding:8px;font-weight:700}
+#ge{color:#c62828;font-size:13px;min-height:18px;margin-top:6px}
+</style></head><body class="locked">
+<div id="gate"><div class="gbox"><h2>Simulador de Rede</h2><div style="font-size:13px;color:var(--mu);margin-bottom:6px">Acesso restrito. Entre com seu usuário e senha.</div><label>Usuário<input id="gu" autocomplete="username" autocapitalize="off" spellcheck="false"></label><label>Senha<input id="gp" type="password" autocomplete="current-password"></label><button id="gb">Entrar</button><div id="ge"></div><div style="font-size:11.5px;color:var(--mu);margin-top:8px">Os acessos são cadastrados pelo administrador.</div></div></div>
 <div id="app">
 <header><b>Simulador de Rede Cisco</b>
 <div class="bar">
-<button id="pjb">Projetos</button><button id="simb">Simulação</button><button id="labb">Laboratórios</button><button id="expb">Exportar imagem</button><button id="thm">Modo escuro</button><button id="subb">Sub-rede</button><button id="cenb">Cenários</button><button id="ex">Exemplo</button><button id="clr">Limpar</button><button id="tutb">Tutorial</button><button id="kbdb">Atalhos</button><button id="guiab" title="Guia de comandos Cisco (tecla C ou /)">Guia de comandos</button><button id="scb" title="Roda todos os laboratórios e testes do simulador e mostra um relatório">Autoverificação</button></div></header>
+<button id="pjb">Projetos</button><button id="simb">Simulação</button><button id="labb">Laboratórios</button><button id="expb">Exportar imagem</button><button id="thm">Modo escuro</button><button id="subb">Sub-rede</button><button id="cenb">Cenários</button><button id="ex">Exemplo</button><button id="clr">Limpar</button><button id="acb" title="Minha conta, senha e cadastro de acessos">Conta</button><button id="tutb">Tutorial</button><button id="kbdb">Atalhos</button><button id="guiab" title="Guia de comandos Cisco (tecla C ou /)">Guia de comandos</button><button id="scb" title="Roda todos os laboratórios e testes do simulador e mostra um relatório">Autoverificação</button></div></header>
 <div id="msg">Arraste os equipamentos. Toque em um equipamento para abrir o terminal. Use ? para ver os comandos do modo atual.</div>
 <details><summary>Exemplo de configuração de roteador</summary><pre>enable
 configure terminal
@@ -7517,6 +7527,7 @@ $('#zout').onclick = () =>
   );
 $('#zrst').onclick = fitView;
 document.addEventListener('keydown', (e) => {
+  if (document.body.classList.contains('locked')) return;
   if (e.target && e.target.closest && e.target.closest('input,textarea,select')) return;
   if (!(e.ctrlKey || e.metaKey)) return;
   const k = e.key.toLowerCase();
@@ -8962,10 +8973,14 @@ $('#tutb').onclick = () => {
   tourStart();
 };
 setTimeout(() => {
-  if (tourFirst) {
-    tourAuto = true;
-    tourStart();
-  }
+  const go = () => {
+    if (tourFirst) {
+      tourAuto = true;
+      tourStart();
+    }
+  };
+  if (document.body.classList.contains('locked')) document.addEventListener('netsim-unlocked', () => setTimeout(go, 400), { once: true });
+  else go();
 }, 800);
 
 /* ============================================================
@@ -9008,6 +9023,7 @@ function kbdPanel() {
   document.body.appendChild(p);
 }
 function kbdKey(e) {
+  if (document.body.classList.contains('locked')) return;
   if (typeof tourI != 'undefined' && tourI >= 0) return;
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   const t = e.target;
@@ -13384,6 +13400,7 @@ function scEngine() {
     const j = JSON.stringify({ D, NT, nid });
     return j.length > 100 && JSON.parse(j).D.length == D.length ? true : 'serialização inconsistente';
   });
+  t('Acesso: conta admin inicial embutida e hash íntegro', () => (USERS0[0].u == 'admin' && USERS0[0].h == accHash('admin', '123456') ? true : 'hash do admin inicial divergente'));
   t('Calculadora de sub-rede (192.168.1.0/26)', () =>
     net('192.168.1.77', '255.255.255.192') === net('192.168.1.64', '255.255.255.192') && plen('255.255.255.192') == 26
       ? true
@@ -14502,6 +14519,279 @@ function logTo(id, s) {
     w.out.textContent = logs[id];
     w.out.scrollTop = w.out.scrollHeight;
   }
+}
+
+function sha256(s) {
+  const K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+  const b = unescape(encodeURIComponent(String(s))).split('').map((c) => c.charCodeAt(0)),
+    l = b.length * 8;
+  b.push(0x80);
+  while (b.length % 64 != 56) b.push(0);
+  for (let i = 7; i >= 0; i--) b.push(i >= 4 ? 0 : (l >>> (i * 8)) & 255);
+  const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19],
+    r = (x, n) => (x >>> n) | (x << (32 - n));
+  for (let o = 0; o < b.length; o += 64) {
+    const w = [];
+    for (let i = 0; i < 16; i++) w[i] = (b[o + i * 4] << 24) | (b[o + i * 4 + 1] << 16) | (b[o + i * 4 + 2] << 8) | b[o + i * 4 + 3];
+    for (let i = 16; i < 64; i++) {
+      const s0 = r(w[i - 15], 7) ^ r(w[i - 15], 18) ^ (w[i - 15] >>> 3),
+        s1 = r(w[i - 2], 17) ^ r(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+    }
+    let [a, bb, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[i] + w[i]) | 0,
+        t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0;
+      h = g;
+      g = f;
+      f = e;
+      e = (d + t1) | 0;
+      d = c;
+      c = bb;
+      bb = a;
+      a = (t1 + t2) | 0;
+    }
+    [a, bb, c, d, e, f, g, h].forEach((v, i) => (H[i] = (H[i] + v) | 0));
+  }
+  return H.map((v) => ('00000000' + (v >>> 0).toString(16)).slice(-8)).join('');
+}
+if (typeof module != 'undefined') module.exports = sha256;
+
+/* ============================================================
+   13e. Controle de acesso: login, conta e cadastro de usuários
+   ============================================================ */
+const ACC_SALT = 'netsim/acesso/v1',
+  USERS0 = [{ u: 'admin', h: '95ead35c9c940476541baa8b7cfe76eb8c62de19022d89cd6b9990d077ad3412', r: 'admin', c: '2026-12-14' }],
+  UK = 'netsim-users',
+  SK2 = 'netsim-sess';
+const accHash = (u, p) => sha256(ACC_SALT + ':' + String(u).toLowerCase() + ':' + p);
+function loadUsers() {
+  try {
+    const j = JSON.parse(localStorage.getItem(UK) || 'null');
+    if (Array.isArray(j) && j.length && j.some((x) => x.r == 'admin')) return j;
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(USERS0));
+}
+let USERS = loadUsers();
+const accSave = () => {
+  try {
+    localStorage.setItem(UK, JSON.stringify(USERS));
+  } catch (e) {}
+};
+const accFind = (u) => USERS.find((x) => x.u.toLowerCase() == String(u).trim().toLowerCase());
+const accIsDefault = (x) => x.h == accHash(x.u, '123456');
+let ACC = { user: null, fails: {}, until: {}, msg: '', ok: false, cf: null, cfi: false, out: '' };
+function accLogin(u, p) {
+  u = String(u).trim();
+  if (!u || !p) return { ok: false, msg: 'Informe o usuário e a senha.' };
+  const k = u.toLowerCase(),
+    now = Date.now();
+  if ((ACC.until[k] || 0) > now) return { ok: false, msg: 'Muitas tentativas. Aguarde ' + Math.ceil((ACC.until[k] - now) / 1000) + ' s.' };
+  const x = accFind(u);
+  if (!x || x.h !== accHash(x.u, p)) {
+    ACC.fails[k] = (ACC.fails[k] || 0) + 1;
+    if (ACC.fails[k] >= 5) {
+      ACC.fails[k] = 0;
+      ACC.until[k] = now + 30000;
+      return { ok: false, msg: 'Muitas tentativas incorretas. Aguarde 30 s.' };
+    }
+    return { ok: false, msg: 'Usuário ou senha incorretos.' };
+  }
+  ACC.fails[k] = 0;
+  return { ok: true, user: x };
+}
+function accUnlock(x, quiet) {
+  ACC.user = x.u;
+  try {
+    sessionStorage.setItem(SK2, x.u);
+  } catch (e) {}
+  document.body.classList.remove('locked');
+  document.getElementById('acb').textContent = '👤 ' + x.u;
+  document.dispatchEvent(new Event('netsim-unlocked'));
+  if (!quiet && x.r == 'admin' && accIsDefault(x)) msg('Atenção: a senha inicial do admin (123456) ainda está em uso. Troque em Conta.');
+}
+function accLock() {
+  ['acp', 'gd', 'kbd', 'scp', 'pfg'].forEach((i) => {
+    const e = document.getElementById(i);
+    if (e) e.remove();
+  });
+  ACC.user = null;
+  try {
+    sessionStorage.removeItem(SK2);
+  } catch (e) {}
+  document.body.classList.add('locked');
+  document.getElementById('gp').value = '';
+  document.getElementById('ge').textContent = '';
+  document.getElementById('gu').focus();
+}
+const gateGo = () => {
+  const gu = document.getElementById('gu'),
+    gp = document.getElementById('gp'),
+    r = accLogin(gu.value, gp.value);
+  gp.value = '';
+  if (r.ok) {
+    gu.value = '';
+    document.getElementById('ge').textContent = '';
+    accUnlock(r.user);
+  } else document.getElementById('ge').textContent = r.msg;
+};
+document.getElementById('gb').onclick = gateGo;
+['gu', 'gp'].forEach((i) =>
+  document.getElementById(i).addEventListener('keydown', (e) => {
+    if (e.key == 'Enter') gateGo();
+  }),
+);
+/* ---- painel Conta (senha própria, sair e, para o admin, cadastro de acessos) ---- */
+function accRender() {
+  const b = document.getElementById('acpb'),
+    me = accFind(ACC.user);
+  if (!b || !me) return;
+  const adm = me.r == 'admin',
+    f = (id, lb, t, val) => `<label><span>${lb}</span><input type='${t || 'text'}' id='${id}' autocomplete='off' value='${esc(val || '')}'></label>`,
+    td = "style='border-top:1px solid var(--bd)'";
+  let h = `<div class='row'><b style='flex:1;font-size:16px'>Conta e acessos</b><button data-ac='close'>✖</button></div><div style='margin:6px 0'>Usuário: <b>${esc(me.u)}</b> · Perfil: <b>${adm ? 'Administrador' : 'Usuário'}</b></div>`;
+  if (accIsDefault(me)) h += `<div style='color:#e65100;font-size:13px'>Esta conta usa a senha inicial (123456). Troque abaixo.</div>`;
+  h += `<fieldset><legend>Alterar minha senha</legend>${f('ac_o', 'Senha atual', 'password')}${f('ac_n1', 'Nova senha (mín. 6)', 'password')}${f('ac_n2', 'Confirmar nova senha', 'password')}<div class='row'><button data-ac='chpw'>Alterar senha</button><button data-ac='logout'>Sair</button></div></fieldset>`;
+  if (adm) {
+    h += `<fieldset><legend>Usuários cadastrados</legend><table style='width:100%;font-size:13px;border-collapse:collapse'><tr><th align='left'>Usuário</th><th align='left'>Perfil</th><th align='left'>Nova senha</th><th></th></tr>${USERS.map(
+      (x, i) =>
+        `<tr><td ${td}>${esc(x.u)}${accIsDefault(x) ? " <span style='color:#e65100'>(senha inicial)</span>" : ''}</td><td ${td}><select data-ac-r='${i}'><option value='admin'${x.r == 'admin' ? ' selected' : ''}>Administrador</option><option value='user'${x.r == 'user' ? ' selected' : ''}>Usuário</option></select></td><td ${td}><input type='password' id='ac_p${i}' placeholder='nova senha' style='width:110px'></td><td ${td}><button data-ac='upw' data-i='${i}'>Redefinir senha</button> <button data-ac='udel' data-i='${i}'>${ACC.cf === i ? 'Confirmar remoção' : 'Remover'}</button></td></tr>`,
+    ).join('')}</table></fieldset><fieldset><legend>Novo usuário</legend>${f('ac_u', 'Usuário (3 a 20: letras, números, . _ -)', 'text', (ACC.f && ACC.f.u) || '')}${f('ac_p', 'Senha (mín. 6)', 'password')}<label><span>Perfil</span><select id='ac_r'><option value='user'>Usuário</option><option value='admin'${ACC.f && ACC.f.r == 'admin' ? ' selected' : ''}>Administrador</option></select></label><div class='row'><button data-ac='uadd'>Cadastrar</button></div></fieldset><fieldset><legend>Backup dos acessos</legend><div style='font-size:12.5px;color:var(--mu)'>Os acessos ficam salvos neste navegador. Exporte para levar a outro computador e importe lá (as senhas vão como hash).</div><textarea id='ac_j' rows='3' style='width:100%'>${esc(ACC.out)}</textarea><div class='row'><button data-ac='exp'>Exportar</button><button data-ac='imp'>${ACC.cfi ? 'Confirmar importação (substitui tudo)' : 'Importar'}</button></div></fieldset>`;
+  }
+  b.innerHTML = h + `<div id='acm' style='font-size:13px;margin-top:6px;color:${ACC.ok ? '#2e7d32' : '#c62828'}'>${esc(ACC.msg)}</div>`;
+}
+function accAdmins() {
+  return USERS.filter((x) => x.r == 'admin').length;
+}
+function accClick(e) {
+  if (e.target.id == 'acp') return e.target.remove();
+  const t = e.target.closest('[data-ac]');
+  if (!t) return;
+  const me = accFind(ACC.user);
+  if (!me) return;
+  const a = t.dataset.ac,
+    v = (id) => {
+      const x = document.getElementById(id);
+      return x ? x.value : '';
+    },
+    say = (m, ok) => {
+      ACC.msg = m;
+      ACC.ok = !!ok;
+    };
+  if (a == 'close') return document.getElementById('acp').remove();
+  if (a == 'logout') return accLock();
+  if (a != 'udel') ACC.cf = null;
+  if (a != 'imp') ACC.cfi = false;
+  if (a == 'chpw') {
+    if (accHash(me.u, v('ac_o')) !== me.h) say('Senha atual incorreta.');
+    else if (v('ac_n1').length < 6) say('A nova senha precisa ter ao menos 6 caracteres.');
+    else if (v('ac_n1') != v('ac_n2')) say('A confirmação não confere.');
+    else if (v('ac_n1') == v('ac_o')) say('A nova senha deve ser diferente da atual.');
+    else {
+      me.h = accHash(me.u, v('ac_n1'));
+      accSave();
+      say('Senha alterada.', true);
+    }
+  } else if (me.r != 'admin') say('Somente o administrador gerencia acessos.');
+  else if (a == 'uadd') {
+    const u = v('ac_u').trim();
+    ACC.f = { u, r: v('ac_r') };
+    if (!/^[a-z0-9._-]{3,20}$/i.test(u)) say('Usuário inválido (3 a 20 caracteres: letras, números, ponto, hífen e sublinhado).');
+    else if (accFind(u)) say('Esse usuário já existe.');
+    else if (v('ac_p').length < 6) say('A senha precisa ter ao menos 6 caracteres.');
+    else {
+      USERS.push({ u, h: accHash(u, v('ac_p')), r: v('ac_r') == 'admin' ? 'admin' : 'user', c: new Date().toISOString().slice(0, 10) });
+      accSave();
+      ACC.f = null;
+      say('Usuário ' + u + ' cadastrado.', true);
+    }
+  } else if (a == 'upw') {
+    const x = USERS[+t.dataset.i],
+      p = v('ac_p' + t.dataset.i);
+    if (!x) return;
+    if (p.length < 6) say('A nova senha precisa ter ao menos 6 caracteres.');
+    else {
+      x.h = accHash(x.u, p);
+      accSave();
+      say('Senha de ' + x.u + ' redefinida.', true);
+    }
+  } else if (a == 'udel') {
+    const i = +t.dataset.i,
+      x = USERS[i];
+    if (!x) return;
+    if (x === me) say('Você não pode remover a própria conta.');
+    else if (x.r == 'admin' && accAdmins() < 2) say('Deve existir ao menos um administrador.');
+    else if (ACC.cf !== i) {
+      ACC.cf = i;
+      say('Clique em "Confirmar remoção" para remover ' + x.u + '.', true);
+    } else {
+      USERS.splice(i, 1);
+      ACC.cf = null;
+      accSave();
+      say('Usuário ' + x.u + ' removido.', true);
+    }
+  } else if (a == 'exp') {
+    ACC.out = JSON.stringify(USERS, null, 1);
+    say('Acessos exportados na caixa abaixo. Copie o texto.', true);
+  } else if (a == 'imp') {
+    ACC.out = v('ac_j');
+    let j = null;
+    try {
+      j = JSON.parse(v('ac_j'));
+    } catch (er) {}
+    const okf = Array.isArray(j) && j.length && j.every((x) => x && /^[a-z0-9._-]{3,20}$/i.test(x.u) && /^[0-9a-f]{64}$/.test(x.h) && (x.r == 'admin' || x.r == 'user')) && j.some((x) => x.r == 'admin');
+    if (!okf) say('JSON inválido: use o texto exportado (lista com u, h e r; ao menos um administrador).');
+    else if (!ACC.cfi) {
+      ACC.cfi = true;
+      say('Isso substitui todos os acessos atuais. Clique em "Confirmar importação" para continuar.', true);
+    } else {
+      USERS = j.map((x) => ({ u: x.u, h: x.h, r: x.r, c: x.c || '' }));
+      ACC.cfi = false;
+      accSave();
+      if (!accFind(ACC.user)) return accLock();
+      say('Acessos importados: ' + USERS.length + ' usuário(s).', true);
+    }
+  }
+  accRender();
+}
+function accPanel() {
+  const o = document.getElementById('acp');
+  if (o) return o.remove();
+  if (!ACC.user) return;
+  const p = document.createElement('div');
+  p.id = 'acp';
+  p.style.cssText = 'position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:10px';
+  p.innerHTML = "<div id='acpb' style='background:var(--pn);color:var(--tx);border:2px solid var(--ac);border-radius:12px;padding:12px 14px;width:min(640px,100%);max-height:90vh;overflow:auto;box-sizing:border-box'></div>";
+  document.body.appendChild(p);
+  Object.assign(ACC, { msg: '', ok: false, cf: null, cfi: false, out: '', f: null });
+  accRender();
+  p.addEventListener('click', accClick);
+  p.addEventListener('change', (e) => {
+    const s = e.target.closest('[data-ac-r]'),
+      me = accFind(ACC.user);
+    if (!s || !me || me.r != 'admin') return;
+    const x = USERS[+s.dataset.acR];
+    if (!x) return;
+    if (x.r == 'admin' && s.value == 'user' && accAdmins() < 2) {
+      ACC.msg = 'Deve existir ao menos um administrador.';
+      ACC.ok = false;
+    } else {
+      x.r = s.value;
+      accSave();
+      ACC.msg = 'Perfil de ' + x.u + ' atualizado.';
+      ACC.ok = true;
+    }
+    accRender();
+  });
+}
+document.getElementById('acb').onclick = accPanel;
+{
+  let s = null;
+  try {
+    s = sessionStorage.getItem(SK2);
+  } catch (e) {}
+  const x = s && accFind(s);
+  if (x) accUnlock(x, true);
 }
 
 /* ============================================================
